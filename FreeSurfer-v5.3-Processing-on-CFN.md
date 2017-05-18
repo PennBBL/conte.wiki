@@ -79,10 +79,10 @@ and moves on to the next subject.
 
 ### Run FreeSurfer version 5.3  
 
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh  
+**Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/freesurfer_grid_submission.sh  
 
 **Requires:**  
-  * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
+  * arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/surf2grid.sh 
     * MPRAGE raw nifti (infile)
     * subject (bblid) specific output directory (SUBJECTS_DIR)
     * subject/timepoint unique id (subjid))
@@ -98,7 +98,7 @@ and moves on to the next subject.
         mprage=$1    
         subjid=$3  
 
-2) runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)  
+2) runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/conte/processedData/freesurfer/$bblid/$subjid)  
 
 `recon-all -i $mprage -subjid $subjid `  
 

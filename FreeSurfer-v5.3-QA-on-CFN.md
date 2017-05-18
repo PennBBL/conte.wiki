@@ -37,7 +37,7 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 # Output:
 
 The csv that contains the final QA is:  
-  * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/auto.qa.summary.flags#.csv  
+  * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/auto.qa.summary.flags.csv  
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures:  
 

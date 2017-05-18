@@ -246,17 +246,16 @@ Example:
          export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/  
          export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/  
          export PATH=$FREESURFER_HOME/bin/:$PATH  
-         subjnum=$4  
                     
          #set subject list, directory to output aggregated files to, and the filenames of those aggregate files  
          slist=$1  
          outdir=$OUTPUT_DIR/cnr  
                     
-         file=$outdir/"$subjnum"_cnr_buckner.csv  
-         euler_file=$outdir/"$subjnum"_euler_number.csv  
+         file=$outdir/cnr_buckner.csv  
+         euler_file=$outdir/euler_number.csv  
 
 
-2) Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv  
+2) Creates and outputs headers to the aggregate files /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/cnr_buckner.csv and /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/euler_number.csv  
 
          echo "bblid,scanid,total,graycsflh,graycsfrh,graywhitelh,graywhiterh" > $file      
          echo "bblid,scanid,left_euler,right_euler" > $euler_file    
@@ -270,7 +269,7 @@ Example:
           surf=`ls -d $SUBJECTS_DIR/$i/surf`      
           mri=`ls -d $SUBJECTS_DIR/$i/mri`     
 
-4) Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
+4) Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
   
     `mri_cnr $surf $mri/orig.mgz > $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
 
@@ -286,11 +285,11 @@ Example:
        graywhitelh=`echo $cnr | cut -d "," -f 1 | cut -d "=" -f 2 | cut -d " " -f 2`    
        graywhiterh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 3 | cut -d " " -f 2`      
 
-6) Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv)   
+6) Outputs CNR data into an appended table (/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/cnr_buckner.csv)   
 
     `echo $bblid,$scanid,$total2,$graycsflh,$graycsfrh,$graywhitelh,$graywhiterh >> $file`  
 
-7) Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)  
+7) Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)  
  
        script -c "mris_euler_number $surf/lh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt"    
        script -c "mris_euler_number $surf/rh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt"    
@@ -300,7 +299,7 @@ Example:
        left=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`    
        right=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`  
 
-9) Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv)  
+9) Outputs Euler number data into an appended table (/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/euler_number.csv)  
 
     `echo  $bblid,$scanid,$left,$right >> $euler_file`  
 
@@ -314,41 +313,34 @@ Example:
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
        * output directory (output_dir)  
-       * standard deviation threshold for cut offs (sdthresh)  
-       * subject number of sample (subjnum)  
 
 **Steps:**  
 
-1) Create directory variables and read in arguments passed by QA.sh script
+1) Create directory variables, standard deviation threshold variable, and read in arguments passed by QA.sh script  
 
-        ### ARGS ###  
-        ############  
-        subjects.dir<-commandArgs(TRUE)[1]  
-        calc_subset_list<-read.csv(commandArgs(TRUE)[2])  
-        sdthresh<-commandArgs(TRUE)[3]  
-        manual_t1_qa<-read.csv(commandArgs(TRUE)[4])  
-        subjnum<-commandArgs(TRUE)[5]  
-                 
-        sdthresh<- as.numeric(sdthresh)  
-          
-        ### DIRS ###  
-        ############  
-        stats.dir<-file.path(subjects.dir)  
-        aparc.dir<-file.path(stats.dir, 'aparc.stats')  
-        aseg.dir<-file.path(stats.dir, 'aseg.stats')  
-        area.dir<-file.path(stats.dir, 'aparc.stats/area')  
-        curvature.dir<-file.path(stats.dir, 'aparc.stats/curvature')  
+         ### ARGS ###  
+         ############  
+         subjects.dir<-commandArgs(TRUE)[1]  
+         sdthresh<-2  
+                     
+         ### DIRS ###  
+         ############  
+         stats.dir<-file.path(subjects.dir)  
+         aparc.dir<-file.path(stats.dir, 'aparc.stats')  
+         aseg.dir<-file.path(stats.dir, 'aseg.stats')  
+         area.dir<-file.path(stats.dir, 'aparc.stats/area')  
+         curvature.dir<-file.path(stats.dir, 'aparc.stats/curvature')  
 
 2)  Create variables for files  
 
-        mean.file<-file.path(aparc.dir, paste(subjnum, '_bilateral.meanthickness.totalarea.csv',sep=""))  
-        cnr.file<-file.path(stats.dir, 'cnr', paste(subjnum, '_cnr_buckner.csv',sep=""))  
-        snr.file<-file.path(stats.dir, 'cnr', paste(subjnum, '_snr.txt',sep=""))  
-        aseg.volume.file<-file.path(aseg.dir, paste(subjnum, '_aseg.stats.volume.csv',sep=""))  
-        lh.thickness.file<-file.path(aparc.dir, paste(subjnum, '_lh.aparc.stats.thickness.csv',sep=""))  
-        rh.thickness.file<-file.path(aparc.dir, paste(subjnum, '_rh.aparc.stats.thickness.csv',sep=""))  
-
-3)  Read in mean, cnr, snr, and aseg data and merge into a file called full   
+         mean.file<-file.path(aparc.dir, 'bilateral.meanthickness.totalarea.csv')  
+         cnr.file<-file.path(stats.dir, 'cnr/cnr_buckner.csv')  
+         snr.file<-file.path(stats.dir, 'cnr/snr.txt')  
+         aseg.volume.file<-file.path(aseg.dir, 'aseg.stats.volume.csv')  
+         lh.thickness.file<-file.path(aparc.dir, 'lh.aparc.stats.thickness.csv')  
+         rh.thickness.file<-file.path(aparc.dir, 'rh.aparc.stats.thickness.csv')  
+  
+3)  Read in mean, cnr, snr, and aseg data and merge into a file called full    
 
         mean.data<-read.csv(mean.file, strip.white=TRUE)  
         mean.data$meanthickness<-rowMeans(mean.data[, c('rh.meanthickness', 'lh.meanthickness')])  
@@ -388,13 +380,6 @@ Example:
 
          lh.names<-grep('lh', names(thickness.data), value=TRUE)  
          rh.names<-sub('lh', 'rh', lh.names)  
-                     
-         #subset data to only those in list and then also exclude any one that failed manual qa from that list  
-         subset.data<-thickness.data[thickness.data$scanid %in% calc_subset_list$datexscanid,]  
-         subset.data$scanid_short<- calc_subset_list$scanid[match(subset.data$scanid,calc_subset_list$datexscanid)]  
-         subset.data$average_manual_qa<- manual_t1_qa$averageManualRating[match(subset.data$scanid_short,manual_t1_qa$scanid)]  
-           
-         subset.data<- subset.data[! subset.data$average_manual_qa=="0",]  
             
          tmp_lh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
          tmp_lh[1]<- thickness.data$scanid  
@@ -536,7 +521,6 @@ Example:
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh
       * full path to directory where csv's should be output (output_dir)  
-      * subject number in sample (subjnum)  
 
 **Steps:**  
 
@@ -544,12 +528,8 @@ Example:
 
        #read in data  
        output.dir<-commandArgs(TRUE)[1]  
-       subjnum<-commandArgs(TRUE)[4]  
        cnr_data<- read.csv(paste(output.dir,"/cnr/",subjnum,"_cnr_buckner.csv",sep=""))  
        euler_data<- read.csv(paste(output.dir,"/cnr/",subjnum,"_euler_number.csv",sep=""))  
-       calc_subset_list<-read.csv(commandArgs(TRUE)[2])  
-       manual_t1_qa<-read.csv(commandArgs(TRUE)[3])  
-       demos<-read.csv(commandArgs(TRUE)[5])  
 
 2) Merge the files together into one data file and exclude the subjects that failed freesurfer processing  
 
@@ -558,82 +538,13 @@ Example:
        data$left_euler<- euler_data$left_euler[match(data$scanid,euler_data$scanid)]  
        data$right_euler<- euler_data$right_euler[match(data$scanid,euler_data$scanid)]  
                 
-       #exclude the subjects that failed freesurfer processing (in this sample 4 subjects failed due to very poor scan quality and high motion)  
-       exclude_list<- c("3805","4047","5387","4981")  
-       data$scanid_short<-substring(data$scanid,10,100)  
-       data<- data[which(! data$scanid_short %in% exclude_list),]  
-
-3) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table_n1601.csv)
-
-        cor_cnr_euler_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"gray_csf_lh"=c(cor(data$graycsflh,data$graycsflh),cor(data$graycsflh,data$graycsfrh),cor(data$graycsflh,data$graywhitelh),cor(data$graycsflh,data$graywhiterh),cor(data$graycsflh,data$left_euler),cor(data$graycsflh,data$right_euler)),"gray_csf_rh"=c(cor(data$graycsfrh,data$graycsflh),cor(data$graycsfrh,data$graycsfrh),cor(data$graycsfrh,data$graywhitelh),cor(data$graycsfrh,data$graywhiterh),cor(data$graycsfrh,data$left_euler),cor(data$graycsfrh,data$right_euler)),"gray_white_lh"=c(cor(data$graywhitelh,data$graycsflh),cor(data$graywhitelh,data$graycsfrh),cor(data$graywhitelh,data$graywhitelh),cor(data$graywhitelh,data$graywhiterh),cor(data$graywhitelh,data$left_euler),cor(data$graywhitelh,data$right_euler)),"gray_white_rh"=c(cor(data$graywhiterh,data$graycsflh),cor(data$graywhiterh,data$graycsfrh),cor(data$graywhiterh,data$graywhitelh),cor(data$graywhiterh,data$graywhiterh),cor(data$graywhiterh,data$left_euler),cor(data$graywhiterh,data$right_euler)),"left_euler"=c(cor(data$left_euler,data$graycsflh),cor(data$left_euler,data$graycsfrh),cor(data$left_euler,data$graywhitelh),cor(data$left_euler,data$graywhiterh),cor(data$left_euler,data$left_euler),cor(data$left_euler,data$right_euler)),"right_euler"=c(cor(data$right_euler,data$graycsflh),cor(data$right_euler,data$graycsfrh),cor(data$right_euler,data$graywhitelh),cor(data$right_euler,data$graywhiterh),cor(data$right_euler,data$left_euler),cor(data$right_euler,data$right_euler)))    
-                        
-        #write table out  
-        write.csv(cor_cnr_euler_table, paste("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table_",subjnum,".csv",sep=""))             
-
-4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R) and exclude those subjects that failed FreeSurfer processing  
+4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n#.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing  
 
          #read in auto qa csv  
-         auto_qa<- read.csv(paste("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.",subjnum,".csv",sep=""))  
+         auto_qa<- read.csv(paste("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.",subjnum,".csv",sep=""))  
                   
          #subset auto qa to exclude those that failed freesurfer  
          auto_qa$scanid_short<-substring(auto_qa$scanid,10,100)  
-         auto_qa<- auto_qa[which(! auto_qa$scanid_short %in% exclude_list),]  
-
-
-5) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table_n1601.csv)    
-              
-        cor_autoqa_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"meanthickness_outlier"=c(cor(auto_qa$meanthickness_outlier,data$graycsflh),cor(auto_qa$meanthickness_outlier,data$graycsfrh),cor(auto_qa$meanthickness_outlier,data$graywhitelh),cor(auto_qa$meanthickness_outlier,data$graywhiterh),cor(auto_qa$meanthickness_outlier,data$left_euler),cor(auto_qa$meanthickness_outlier,data$right_euler)),"totalarea_outlier"=c(cor(auto_qa$totalarea_outlier,data$graycsflh),cor(auto_qa$totalarea_outlier,data$graycsfrh),cor(auto_qa$totalarea_outlier,data$graywhitelh),cor(auto_qa$totalarea_outlier,data$graywhiterh),cor(auto_qa$totalarea_outlier,data$left_euler),cor(auto_qa$totalarea_outlier,data$right_euler)),"cnr_outlier"=c(cor(auto_qa$cnr_outlier,data$graycsflh),cor(auto_qa$cnr_outlier,data$graycsfrh),cor(auto_qa$cnr_outlier,data$graywhitelh),cor(auto_qa$cnr_outlier,data$graywhiterh),cor(auto_qa$cnr_outlier,data$left_euler),cor(auto_qa$cnr_outlier,data$right_euler)),"snr_outlier"=c(cor(auto_qa$snr_outlier,data$graycsflh),cor(auto_qa$snr_outlier,data$graycsfrh),cor(auto_qa$snr_outlier,data$graywhitelh),cor(auto_qa$snr_outlier,data$graywhiterh),cor(auto_qa$snr_outlier,data$left_euler),cor(auto_qa$snr_outlier,data$right_euler)),"noutliers.thickness.rois_outlier"=c(cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.thickness.rois_outlier,data$right_euler)),"noutliers.lat.thickness.rois_outlier"=c(cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$right_euler)))     
-
-        #write out table  
-        write.csv(cor_autoqa_table, paste("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table_",subjnum,".csv",sep=""))      
-
-6) Duplicate data frame and merge with cnr/euler data from GO1 data release then subset the data to only be GO1 (since GO1 data release only has GO1 data)  
-
-        #create data frame called data2  
-        data2<- data  
-                  
-        #merge dxpmr4 and age into cnr and euler data  
-        data2$age<- demos$ageAtGo1Scan[match(data2$scanid_short,demos$scanid)]  
-        data2$dxpmr4<- demos$goassessDxpmr4[match(data2$scanid_short,demos$scanid)]  
-                  
-        #subset data to only go1 data (only have go1 dx)  
-        data2<- data2[! is.na(data2$dxpmr4),]  
-
-7) Create and output frequency plots with counts of each cnr/euler number value and scatterplots of each cnr/euler number measure against GO1 age, colored by diagnosis with mean (blue), mean - 2 SD (yellow), mean - 2.5 SD (orange), and mean - 3 SD (red) lines  
-
-       #write graphs to a pdf    
-       pdf(paste("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots_",subjnum,".pdf",sep=""))     
-                       
-       #loop through columns in data and plot histogram and scatterplot for each measure    
-       for (i in 3:ncol(data)){    
-                                              
-       #get range and dynamically create binwidth for histogram (cnr and euler numbers have very different value ranges)    
-       bw<- (max(data[,i])-min(data[,i]))/10    
-                       
-       #histogram    
-       g<- ggplot(data, aes(x=data[,i])) +    
-       geom_histogram(binwidth=bw,colour="black", fill="white") +    
-       ggtitle(colnames(data)[i]) +    
-       xlab(colnames(data)[i])    
-                                       
-       print(g)    
-                       
-       #scatterplot    
-       h<- ggplot(data2, aes(x=age, y=data2[,i], color=dxpmr4)) +    
-       geom_point(shape=1) +    
-       ggtitle(paste("GO1",colnames(data2)[i],sep=" ")) +    
-       ylab(colnames(data2)[i]) +    
-       xlab("Age") +    
-       geom_hline(aes(yintercept=mean(data2[,i])), colour="blue", linetype="dashed") +    
-       geom_hline(aes(yintercept=mean(data2[,i])-2*sd(data2[,i])), colour="yellow", linetype="dashed") +    
-       geom_hline(aes(yintercept=mean(data2[,i])-2.5*sd(data2[,i])), colour="orange", linetype="dashed") +    
-       geom_hline(aes(yintercept=mean(data2[,i])-3*sd(data2[,i])), colour="red", linetype="dashed")     
-                                  
-        print(h)    
-                
-       }    
-                
-       dev.off()    
 
 
 8)  create a data frame with mean values for gray/csf cnr, gray/white cnr, and euler numbers across hemispheres 
@@ -760,23 +671,20 @@ Example:
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
       * full path to directory where csv's should be output (output_dir)  
-      * csv of automatic flags from QA (go1_flag)    
+      * csv of automatic flags from QA (auto_flag)    
       * csv of atuomatic cnr/euler number flags from QA (euler_flag)  
-      * subject number in sample (subjnum)    
 
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script and read in automatic qa csv's and t1 qa  
 
          output.dir<-commandArgs(TRUE)[1]  
-         subjnum<-commandArgs(TRUE)[2]  
-         go1_flag<-read.csv(commandArgs(TRUE)[3])  
-         euler_flag<-read.csv(commandArgs(TRUE)[4])  
-         t1_qa<- read.csv(commandArgs(TRUE)[5])  
+         auto_flag<-read.csv(commandArgs(TRUE)[2])  
+         euler_flag<-read.csv(commandArgs(TRUE)[3])  
 
 2) Creates data sheet for output of all columns which are included in flagging for review, and merge in the euler and cnr data  
 
-         flags<- go1_flag[,c(1:2,12:16,18:20)]  
+         flags<- auto_flag[,c(1:2,12:16,18:20)]  
                
          #merge in the euler number columns (gray/white cnr, gray/csf cnr, euler number)  
          flags$graycsf_flag<- euler_flag$graycsf_flag[match(flags$scanid,euler_flag$scanid)]  
@@ -795,7 +703,7 @@ Example:
 
 5) Output the summary qa file  
 
-        write.csv(flags, file.path(output.dir, paste('auto.qa.summary.flags.go1.based.' , subjnum,'.csv', sep='')), quote=FALSE, row.names=FALSE)  
-        cat('wrote file to', file.path(output.dir, paste('auto.qa.summary.flags.go1.based.' , subjnum,'.csv', sep='')), '\n')  
+        write.csv(flags, file.path(output.dir, "auto.qa.summary.flags.csv"), quote=FALSE, row.names=FALSE)  
+        cat('wrote file to', file.path(output.dir, "auto.qa.summary.flags.csv"), '\n')  
   
 

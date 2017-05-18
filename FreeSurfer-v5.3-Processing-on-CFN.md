@@ -34,7 +34,7 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
   * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)    
      `slist=$(ls -d /data/joy/BBL/studies/conte/rawData/*/*x*)`   
   * MPRAGE nifti (infile)  
-     `infile=ls -d $i/MPRAGE*ipat2*moco3*/*MPRAGE*ipat2*moco3*.nii.gz`  
+     `infile=ls -d $i/MPRAGE*ipat2*moco3*/nifti/*MPRAGE*ipat2*moco3*.nii.gz`  
   * Full path to log files  
      `logs="/data/joy/BBL/projects/conteReproc2017/freesurfer/logs"`  
 
@@ -58,7 +58,7 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
         	bblid=`echo $i | cut -d "/" -f 8`  
         	subjid=`echo $i | cut -d "/" -f 9`  
         	echo $subjid  
-        	infile=`ls -d $i/MPRAGE*ipat2*moco3*/*MPRAGE*ipat2*moco3*.nii.gz`  
+        	infile=`ls -d $i/MPRAGE*ipat2*moco3*/nifti/*MPRAGE*ipat2*moco3*.nii.gz`  
         	#get the working subjects folder for that subject  
         	surfpath=`ls -d /data/joy/BBL/studies/conte/processedData/freesurfer/$bblid/$subjid`  
         	SUBJECTS_DIR="/data/joy/BBL/studies/conte/processedData/freesurfer/$bblid"  

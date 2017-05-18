@@ -54,7 +54,7 @@ The final include/exclude decision is based on a sum of the binary flags for the
 * Euler number outlier   
 * failed_freesurfer   
 
-If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged and excluded from FreeSurfer analyses, which is noted in the "Fs###" column of the final QA output file.  
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged and excluded from FreeSurfer analyses, which is noted in the "FsFlag column of the final QA output file.  
 
 All output from the QA pipeline:  
  * Aseg stats 

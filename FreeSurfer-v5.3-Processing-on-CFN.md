@@ -34,7 +34,7 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
   * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)    
      `slist=$(ls -d /data/joy/BBL/studies/conte/rawData/*/*x*)`   
   * MPRAGE nifti (infile)  
-     `infile=`ls -d $i/MPRAGE*ipat2*moco3*/*_MPRAGE*ipat2*moco3*.nii.gz``  
+     `infile=ls -d $i/MPRAGE*ipat2*moco3*/*_MPRAGE*ipat2*moco3*.nii.gz`  
   * Full path to log files  
      `logs="/data/joy/BBL/projects/conteReproc2017/freesurfer/logs"`  
 

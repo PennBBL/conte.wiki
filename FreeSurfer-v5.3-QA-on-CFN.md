@@ -37,7 +37,7 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 # Output:
 
 The csv that contains the final QA is:  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags#.csv  
+  * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/auto.qa.summary.flags#.csv  
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures:  
 
@@ -58,39 +58,39 @@ If there is a 1 in any of the aforementioned flag columns for a subject, the sub
 
 All output from the QA pipeline:  
  * Aseg stats 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/bilateral.meanthickness.totalarea.csv
  * Left hemisphere thickness 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.thickness.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/lh.aparc.stats.thickness.csv
  * Right hemisphere thickness 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.thickness.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/rh.aparc.stats.thickness.csv
  * Left hemisphere volume 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_lh.aparc.stats.volume.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/lh.aparc.stats.volume.csv
  * Right hemisphere volume 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_rh.aparc.stats.volume.csv  
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/rh.aparc.stats.volume.csv  
  * Left hemisphere area 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_lh.aparc.stats.area.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/lh.aparc.stats.area.csv
  * Right hemisphere area 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_rh.aparc.stats.area.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/rh.aparc.stats.area.csv
  * Euler number data
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/euler_number.csv
  * CNR data
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/cnr_buckner.csv
  * CNR csv (subject specific)
-   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
+   * /data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
  * Left hemisphere Euler number csv (subject specific)
-   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
+   * /data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
-   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
+   * //data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/all.flags.csv
  * CNR and euler number flags csv  
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n1601.csv  
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr_euler_flags.csv  
  * SNR csv 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_snr.txt  
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/snr.txt  
  * Summary csv of automatic QA flags   
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/auto.qa.summary.flags.csv  
 
 ***
 
@@ -104,17 +104,15 @@ Example:
     bblid/datexscanid    
 
  * Full path to directory for output csv's to be output to  
-    `export output_dir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3`  
+    `export output_dir=/data/joy/BBL/studies/conte/subjectData/freesurfer/stats`  
 
- * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)  
-    `export SUBJECTS_DIR=/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53`    
-    `export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/`    
-    `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/`    
-    `export PATH=$FREESURFER_HOME/bin/:$PATH` 
+ * FreeSurfer specific environment and subject specific variables to be set  
 
- * the SD threshold you wish to flag outliers based on and the subject number of the sample   
-    `sdthresh=2`  
-    `subjnum="n1601"`  
+         export SUBJECTS_DIR=/data/joy/BBL/studies/conte/processedData/freesurfer  
+         export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/  
+         export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/  
+         export PATH=$FREESURFER_HOME/bin/:$PATH  
+
 
 ### Create subcortical volume segmentation csv - aseg stats  
 
@@ -122,7 +120,7 @@ Example:
 
 **Steps:**  
 
-1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats)    
+1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aseg.stats)    
 
         if [ ! -e "$output_dir/aseg.stats" ]; then    
           mkdir -p $output_dir/aseg.stats  
@@ -133,7 +131,7 @@ Example:
 
     `asegstats2table --subjectsfile=$slist -t $output_dir/aseg.stats/aseg.stats.volume.csv -m volume --skip`  
  
-3) The output table is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n1601_aseg.stats.volume.csv  
+3) The output table is /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aseg.stats/aseg.stats.volume.csv  
 
 ### Create mean QA data charts (thickness and surface area charts)  
 
@@ -144,7 +142,6 @@ Example:
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)  
      * full path of directory where csv should be output (output_dir)  
-     * subject number of sample (subjnum)  
 
 **Steps:**  
 
@@ -153,17 +150,16 @@ Example:
         export OUTPUT_DIR=$2      
         export SUBJECTS_DIR=$3    
         slist=$1    
-        subjnum=$4    
 
-2) Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats)  
+2) Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats)  
 
         if [ ! -e $OUTPUT_DIR/aparc.stats ]; then    
             mkdir $OUTPUT_DIR/aparc.stats     
         fi    
 
-3) Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1610_bilateral.meanthickness.totalarea.csv  
+3) Creates and outputs headers to the aggregate file /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/bilateral.meanthickness.totalarea.csv  
 
-    `echo bblid,scanid,rh.meanthickness,rh.totalarea,lh.meanthickness,lh.totalarea > $OUTPUT_DIR/aparc.stats/"$subjnum"_bilateral.meanthickness.totalarea.csv`  
+    `echo bblid,scanid,rh.meanthickness,rh.totalarea,lh.meanthickness,lh.totalarea > $OUTPUT_DIR/aparc.stats/bilateral.meanthickness.totalarea.csv`  
 
 4) Loops through subjects and pulls bblid and scanid from slist    
 
@@ -206,9 +202,9 @@ Example:
                   lta=`echo $string | cut -d "," -f 4`    
                 fi    
 
-8) It outputs this data into the table /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_bilateral.meanthickness.totalarea.csv    
+8) It outputs this data into the table /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/bilateral.meanthickness.totalarea.csv    
 
-    `echo $bblid,$scanid,$rmt,$rta,$lmt,$lta >> $OUTPUT_DIR/aparc.stats/"$subjnum"_bilateral.meanthickness.totalarea.csv`  
+    `echo $bblid,$scanid,$rmt,$rta,$lmt,$lta >> $OUTPUT_DIR/aparc.stats/bilateral.meanthickness.totalarea.csv`  
 
 ### Create parcellation csv's - aparc stats  
 
@@ -218,16 +214,16 @@ Example:
 
 1) Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area). Subject's without aparc stats files are skipped using the --skip flag  
 
-2) Outputs this parcelation data into 6 tables in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/ with the naming convention of [subjnum]_[hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv    
+2) Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv    
 
         (Steps 1-2)    
                                           
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.thickness.csv -m thickness --skip  
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.thickness.csv -m thickness --skip  
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.volume.csv -m volume --skip  
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.volume.csv -m volume --skip  
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.area.csv --skip  
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.area.csv --skip          
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.thickness.csv -m thickness --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.thickness.csv -m thickness --skip  
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.volume.csv -m volume --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.volume.csv -m volume --skip  
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.area.csv --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.area.csv --skip          
 
 ### Create CNR and Euler Numbers csv's  
 
@@ -235,10 +231,9 @@ Example:
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh
-       * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_go3_freesurfer53_qa_run_list.txt)
+       * subject list (slist) (/data/joy/BBL/studies/conte/subjectData/design3FullSubjectList.txt)
        * subject bblid specific directory (SUBJECTS_DIR)
        * full path to directory where files should be output (output_dir)  
-       * subject number passed by QA script (subjnum)  
    * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
 
 **Steps:**  

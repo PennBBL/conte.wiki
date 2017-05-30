@@ -85,12 +85,12 @@ All the information you need about a participant's fMRI fear conditioning run ca
 
 Note: the naming convention of the fear conditioning logfiles will sometimes be incorrect (i.e. they may mention "Pairing0" in the name when the participant is not pairing 0). The safest way to determine order is by looking in the log file itself for the first face stimulus (face1077 or face1086 and pairing aversive or notone).      
 
-Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles are very long so I have detailed the important lines by putting them in boldface. I have also deleted the bulk of the middle of the logfile to save space.     
+Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles are very long so I have detailed the important lines by annotating them below. I have also deleted the bulk of the middle of the logfile to save space.     
 
-`cat /data/joy/BBL/studies/conte/rawData/94848/20160604x10178/associated_files/ratings/post/10178-fearConditioning_run1_wheel_Pairing0.log`       
+`cat /data/joy/BBL/studies/conte/rawData/94848/*x10178/associated_files/ratings/post/10178-fearConditioning_run1_wheel_Pairing0.log`       
 
          Scenario - fearConditioning_run1_wheel_Pairing0  
-         Logfile written - 06/04/2016 16:09:21  
+         Logfile written -     
                
          Subject	Trial	Event Type	Code	Time	TTime	Uncertainty	Duration	Uncertainty	ReqTime	ReqDur	Stim Type	Pair Index  
                   
@@ -116,8 +116,10 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
          10178	8	Manual	pulseCount_9	456971	19846  
          10178	8	Manual	Trial_1	456971	19846  
          10178	8	Pulse	1	456971	19846	1    
-         **10178	8	Manual	what_face_1077_tone	456972	19847**    
-         **This tells you the face that will be presented next and if there will be a scream with it or not (in this case the first face and it is aversive)**      
+         10178	8	Manual	what_face_1077_tone	456972	19847    
+
+         The above line tells you the face that will be presented next and if there will be a scream with it or not (in this case the first face is 1077 and it is aversive)        
+ 
          10178	9	Picture	face_on	457123	0	1	20164	3	0	next	other	0    
          10178	9	Response	2	457371	248	1  
          10178	9	Manual	Response2	477123	20000  
@@ -125,8 +127,10 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
          10178	10	Pulse	1	486970	9683	1  
          10178	10	Manual	pulseCount_10	497287	20000  
          10178	11	Picture	face_on	497452	0	1	20165	2	0	next	other	0  
-         **10178	11	Sound	aversive_tone_on	507452	10000	2			10000		other	0  **    
-         **This is where the aversive sound is played**    
+         10178	11	Sound	aversive_tone_on	507452	10000	2			10000		other	0        
+
+         The above line is where the aversive sound is played  
+    
          10178	11	Pulse	1	516969	19517	1  
          10178	11	Manual	pulseCount_11	517543	20091  
          10178	11	Manual	cross	517544	20092    
@@ -141,25 +145,35 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
          10178	15	Picture	face_on	577944	0	1	20165	2	0	next	other	0  
          10178	15	Sound	aversive_tone_on	587944	10000	2			10000		other	0  
          10178	15	Manual	cross	598040	20096  
-         **............ I have deleted the middle here for space ....................   **    
+
+         ............ I have deleted the middle here for space ....................         
+
          10178	50	Pulse	1	1356956	19585	1  
          10178	50	Manual	pulseCount_39	1357418	20047  
          10178	50	Manual	cross	1357418	20047  
          10178	51	Manual	cross	1377420	19884  
          10178	52	Manual	pulseCount_40	1386955	9421  
          10178	52	Pulse	1	1386955	9421	1  
-         **10178	53	Manual	green_cross	1397699	190**  
-         **This is a catch trial**   
-         **10178	53	Manual	Response2	1408035	10526**    
-         **This records if the participant responded (pressed the scroll-wheel as instructed) to the catch trial**    
+         10178	53	Manual	green_cross	1397699	190   
+
+         The above line denotes a catch trial   
+
+         10178	53	Manual	Response2	1408035	10526 
+    
+         The above line records if the participant responded (pressed the scroll-wheel as instructed) to the catch trial  
+    
          10178	53	Response	2	1408035	10526	1  
          10178	54	Manual	pulseCount_41	1416954	8757  
-         **............ I have deleted the middle here for space ....................   **    
+
+         ............ I have deleted the middle here for space ....................       
+
          10178	249	Manual	events_complete	5337652	20000  
          10178	250	Pulse	1	5346866	9049	1  
          10178	251	Pulse	1	5376865	8884	1  
-         **10178	251	Manual	flashing_screen	5397981	30000**  
-         **Flashing screen at end of the task**    
+         10178	251	Manual	flashing_screen	5397981	30000  
+  
+         The above line is the flashing screen at end of the task  
+   
          10178	252	Pulse	1	5406864	8719	1  
          10178	252	Pulse	1	5436863	38718	1  
          10178	252	Pulse	1	5466863	68718	1  

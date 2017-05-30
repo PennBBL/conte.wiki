@@ -12,7 +12,7 @@ There was then a subsequent reversal run (run2), which followed the same paradig
 
 There were four differing orders or versions of the design3 task which will be described below. Note this wiki focuses on the design3 or version3 fMRI task. There were two previous fMRI designs used earlier in the study (version1 and version2) that will also be described in more detail below.  
 
-# Task Order:  
+# Task Design Order (for task version3):  
 
 The fear conditioning paradigm had four different orders (identified by the "Pairing number" and "event array") which each participant was assigned to in a counter-balanced manner prior to the scan. This order determined which of the face stimuli (actor face 1077 or actor face 1086) would be aversively conditioned and also determined if the aversive or neutrally conditioned stimulus would appear first in the task.  
 
@@ -84,54 +84,54 @@ See each stick file for timing of stimuli.
 Below is a table that details the ordering of the face stimuli for each order for all 48 trials. Catch trials precedes face stimulus trials: 11, 12, 20, 25, 33, 38, 43, 46.       
 
        Trial	Order 0_2      Order 1_3  
-       1	        CS+p	       CS-  
-       2	        CS+p	       CS-  
-       3       	CS-	       CS+p  
-       4       	CS-	       CS+p  
-       5       	CS+u	       CS-  
-       6       	CS+u	       CS-  
-       7	        CS-	       CS+u  
-       8	        CS-	       CS+u  
-       9	        CS-	       CS+p  
-       10      	CS+p	       CS-  
-       11	CS-	       CS+p  
-       12	CS+p	       CS-  
-       13	CS-	       CS+p  
-       14	CS-	       CS+u  
-       15	CS+u	       CS-  
-       16	CS-	       CS+u  
-       17	CS+u	       CS-  
-       18	CS-	       CS+u  
-       19	CS+u	       CS-  
-       20	CS+u	       CS-     
-       21	CS+u	       CS-   
-       22	CS+p	       CS-   
-       23	CS-	       CS+p  
-       24	CS+p	       CS-   
-       25	CS-	       CS+u   
-       26	CS-	       CS+u   
-       27	CS+p	       CS-  
-       28	CS+u	       CS-  
-       29	CS+p	       CS-  
-       30	CS-	       CS+u  
-       31	CS-	       CS+p  
-       32	CS-	       CS+u  
-       33	CS+p	       CS-  
-       34	CS-	       CS+p  
-       35	CS+u	       CS-  
-       36	CS+p	       CS-  
-       37	CS+u	       CS-  
-       38	CS-	       CS+p  
-       39	CS+u	       CS-  
-       40	CS-	       CS+u  
-       41	CS-	       CS+p  
-       42	CS-	       CS+u  
-       43	CS-	       CS+u  
-       44	CS+p	       CS-  
-       45	CS-	       CS+p  
-       46	CS+u	       CS-  
-       47	CS+p	       CS-  
-       48	CS-	       CS+p    
+       1	CS+p	       CS-  
+       2CS+p	       CS-  
+       3CS-	       CS+p  
+       4CS-	       CS+p  
+       5CS+u	       CS-  
+       6CS+u	       CS-  
+       7CS-	       CS+u  
+       8	CS-	       CS+u  
+       9CS-	       CS+p  
+       10CS+p	       CS-  
+       11CS-	       CS+p  
+       12CS+p	       CS-  
+       13CS-	       CS+p  
+       14CS-CS+u  
+       15CS+uCS-  
+       16	 CS-	       CS+u  
+       17	 CS+u	       CS-  
+       18	 CS-	       CS+u  
+       19	 CS+u	       CS-  
+       20	 CS+u	       CS-     
+       21	 CS+u	       CS-   
+       22	 CS+p	       CS-   
+       23	 CS-	       CS+p  
+       24	 CS+p	       CS-   
+       25	 CS-	       CS+u   
+       26	 CS-	       CS+u   
+       27	 CS+p	       CS-  
+       28	 CS+u	       CS-  
+       29	 CS+p	       CS-  
+       30	 CS-	       CS+u  
+       31	 CS-	       CS+p  
+       32	 CS-	       CS+u  
+       33	 CS+p	       CS-  
+       34	 CS-	       CS+p  
+       35	 CS+u	       CS-  
+       36	 CS+p	       CS-  
+       37	 CS+u	       CS-  
+       38	 CS-	       CS+p  
+       39	 CS+u	       CS-  
+       40	 CS-	       CS+u  
+       41	 CS-	       CS+p  
+       42	 CS-	       CS+u  
+       43	 CS-	       CS+u  
+       44	 CS+p	       CS-  
+       45	 CS-	       CS+p  
+       46	 CS+u	       CS-  
+       47	 CS+p	       CS-  
+       48	 CS-	       CS+p    
 
 All the information you need about a participant's fMRI fear conditioning run can be gained from the logfile that is output automatically by the presentation code. The output for run1 fear conditioning is in [scanid]-fearConditioning_run1_wheel.log and in [scanid]-fearConditioning_rev_wheel.log for run2 reversal. Both of these files are saved in xnat under the fear conditioning run associated files portion, and are downloaded with the download script detailed in ---- wiki. 
 

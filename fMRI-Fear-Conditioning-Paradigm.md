@@ -60,18 +60,18 @@ If the variable 'imagetype' described above were the only array used to define w
 
 For each order, the files of stimulus times (stick files) are saved in /data/joy/BBL/studies/conte/fmriDesignFiles in directories for both orders (order0_2 and order1_3). Each face stimulus file is named with the face presentation order (1 or 2), the condition of the face (aversive or notone/neutral), and the model that the timing uses (i.e. mini block, split half, etc.). For example, face1_aversive_mini_block.txt corresponds to order0_2 because the first face to be presented (face1) is the aversive face (aversive) and the timing is used to model a mini block design. The first column denotes the stimulus onset times, the second column is the length of time the stimulus is present on the screen and the third column is a timing model column (this will be 1 except in linear timing models). See the face1_aversive_mini_block.txt stick file for order0_2 below.   
 
-6	6	1  
-14	6	1  
-90	6	1  
-122	6	1  
-228	6	1  
-244	6	1  
-276	6	1  
-292	6	1  
-334	6	1  
-364	6	1  
-448	6	1  
-482	6	1   
+       6         6       1   
+       14        6       1   
+       90        6       1   
+       122       6       1   
+       228       6       1   
+       244       6       1   
+       276       6       1   
+       292       6       1   
+       334       6       1   
+       364       6       1    
+       448       6       1    
+       482       6       1     
 
 There are also timing files for the catch trials, the aversive scream tone itself, all face stimuli (any_stim, which is the same for both orders), and the flashing screen that occurs at the end of the task. Catch trials precedes face stimulus trials: 11, 12, 20, 25, 33, 38, 43, 46.    
 
@@ -81,85 +81,89 @@ See each stick file for timing of stimuli.
 
 # Task Stimulus Order and Logfiles:  
 
-All the information you need about a participant's fMRI fear conditioning run can be gained from the logfile that is output automatically by the presentation code. The output for run1 fear conditioning is in [scanid]-fearConditioning_run1_wheel.log and in [scanid]-fearConditioning_rev_wheel.log for run2 reversal. Both of these files are saved in xnat under the fear conditioning run associated files portion, and are downloaded with the download script detailed in ---- wiki.  
+All the information you need about a participant's fMRI fear conditioning run can be gained from the logfile that is output automatically by the presentation code. The output for run1 fear conditioning is in [scanid]-fearConditioning_run1_wheel.log and in [scanid]-fearConditioning_rev_wheel.log for run2 reversal. Both of these files are saved in xnat under the fear conditioning run associated files portion, and are downloaded with the download script detailed in ---- wiki. 
+
+Note: the naming convention of the fear conditioning logfiles will sometimes be incorrect (i.e. they may mention "Pairing0" in the name when the participant is not pairing 0). The safest way to determine order is by looking in the log file itself for the first face stimulus (face1077 or face1086 and pairing aversive or notone).      
 
 Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles are very long so I have detailed the important lines by putting them in boldface. I have also deleted the bulk of the middle of the logfile to save space.     
 
-`cat /data/joy/BBL/studies/conte/rawData/99949/*x8639/associated_files/ratings/post/08639-fearConditioning_run1_NEWARRAYS_wheel.log`     
-  
-Scenario - fearConditioning_run1_NEWARRAYS_wheel
-Logfile written - 11/16/2013 17:40:04
+`cat /data/joy/BBL/studies/conte/rawData/94848/20160604x10178/associated_files/ratings/post/10178-fearConditioning_run1_wheel_Pairing0.log`       
 
-Scenario - fearConditioning_run1_wheel_Pairing0
-Logfile written - 06/04/2016 16:09:21
-
-Subject	Trial	Event Type	Code	Time	TTime	Uncertainty	Duration	Uncertainty	ReqTime	ReqDur	Stim Type	Pair Index
-
-10178	0	Manual	first_trigger	216978	216978
-10178	0	Pulse	1	216978	216978	1
-10178	0	Manual	pulseCount_1	217336	217336
-10178	1	Picture	face_array_1077_1086	217479	0	1	30164	2	0	next	other	0
-10178	1	Pulse	1	246977	29498	1
-10178	2	Pulse	1	276976	29333	1
-10178	3	Pulse	1	306975	29168	1
-10178	3	Manual	flashing_screen	307807	30000
-10178	4	Pulse	1	336974	29004	1
-10178	4	Manual	press_button_instructions	337970	30000
-10178	5	Pulse	1	366973	28839	1
-10178	5	Manual	pulseCount_6	368134	30000
-10178	5	Pulse	1	396972	58838	1
-10178	5	Manual	pulseCount_7	396973	58839
-10178	5	Manual	cross	396973	58839
-10178	6	Manual	cross	416980	19852
-10178	7	Manual	pulseCount_8	426972	9845
-10178	7	Pulse	1	426972	9845	1
-10178	7	Manual	cross	436990	19863
-10178	8	Manual	pulseCount_9	456971	19846
-10178	8	Manual	Trial_1	456971	19846
-10178	8	Pulse	1	456971	19846	1
-**10178	8	Manual	what_face_1077_tone	456972	19847** **This tells you the face that will be presented next and if there will be a scream with it or not (in this case the first face and it is aversive)**  
-10178	9	Picture	face_on	457123	0	1	20164	3	0	next	other	0  
-10178	9	Response	2	457371	248	1
-10178	9	Manual	Response2	477123	20000
-10178	10	Picture	face_on	477287	0	2	20165	3	0	next	other	0
-10178	10	Pulse	1	486970	9683	1
-10178	10	Manual	pulseCount_10	497287	20000
-10178	11	Picture	face_on	497452	0	1	20165	2	0	next	other	0
-**10178	11	Sound	aversive_tone_on	507452	10000	2			10000		other	0  ** **This is where the aversive sound is played**  
-10178	11	Pulse	1	516969	19517	1
-10178	11	Manual	pulseCount_11	517543	20091
-10178	11	Manual	cross	517544	20092  
-10178	12	Manual	Trial_2	537550	19933
-10178	12	Manual	what_face_1077_tone	537550	19933
-10178	13	Picture	face_on	537615	0	1	20165	2	0	next	other	0
-10178	13	Pulse	1	546969	9354	1
-10178	13	Manual	pulseCount_12	557615	20000
-10178	14	Picture	face_on	557780	0	1	20164	2	0	next	other	0
-10178	14	Pulse	1	576967	19187	1
-10178	14	Manual	pulseCount_13	577780	20000
-10178	15	Picture	face_on	577944	0	1	20165	2	0	next	other	0
-10178	15	Sound	aversive_tone_on	587944	10000	2			10000		other	0
-10178	15	Manual	cross	598040	20096
-**............ I have deleted the middle here for space ....................   **  
-10178	50	Pulse	1	1356956	19585	1
-10178	50	Manual	pulseCount_39	1357418	20047
-10178	50	Manual	cross	1357418	20047
-10178	51	Manual	cross	1377420	19884
-10178	52	Manual	pulseCount_40	1386955	9421
-10178	52	Pulse	1	1386955	9421	1
-**10178	53	Manual	green_cross	1397699	190** **This is a catch trial**  
-**10178	53	Manual	Response2	1408035	10526** **This records if the participant responded (pressed the scroll-wheel as instructed) to the catch trial**  
-10178	53	Response	2	1408035	10526	1
-10178	54	Manual	pulseCount_41	1416954	8757
-**............ I have deleted the middle here for space ....................   **  
-10178	249	Manual	events_complete	5337652	20000
-10178	250	Pulse	1	5346866	9049	1
-10178	251	Pulse	1	5376865	8884	1
-**10178	251	Manual	flashing_screen	5397981	30000** **Flashing screen at end of the task**  
-10178	252	Pulse	1	5406864	8719	1
-10178	252	Pulse	1	5436863	38718	1
-10178	252	Pulse	1	5466863	68718	1
-10178	252	Manual	End_of_task	5478145	80000
+         Scenario - fearConditioning_run1_wheel_Pairing0  
+         Logfile written - 06/04/2016 16:09:21  
+               
+         Subject	Trial	Event Type	Code	Time	TTime	Uncertainty	Duration	Uncertainty	ReqTime	ReqDur	Stim Type	Pair Index  
+                  
+         10178	0	Manual	first_trigger	216978	216978  
+         10178	0	Pulse	1	216978	216978	1  
+         10178	0	Manual	pulseCount_1	217336	217336  
+         10178	1	Picture	face_array_1077_1086	217479	0	1	30164	2	0	next	other	0  
+         10178	1	Pulse	1	246977	29498	1  
+         10178	2	Pulse	1	276976	29333	1  
+         10178	3	Pulse	1	306975	29168	1  
+         10178	3	Manual	flashing_screen	307807	30000  
+         10178	4	Pulse	1	336974	29004	1  
+         10178	4	Manual	press_button_instructions	337970	30000  
+         10178	5	Pulse	1	366973	28839	1  
+         10178	5	Manual	pulseCount_6	368134	30000  
+         10178	5	Pulse	1	396972	58838	1  
+         10178	5	Manual	pulseCount_7	396973	58839  
+         10178	5	Manual	cross	396973	58839  
+         10178	6	Manual	cross	416980	19852  
+         10178	7	Manual	pulseCount_8	426972	9845  
+         10178	7	Pulse	1	426972	9845	1  
+         10178	7	Manual	cross	436990	19863  
+         10178	8	Manual	pulseCount_9	456971	19846  
+         10178	8	Manual	Trial_1	456971	19846  
+         10178	8	Pulse	1	456971	19846	1    
+         **10178	8	Manual	what_face_1077_tone	456972	19847**    
+         **This tells you the face that will be presented next and if there will be a scream with it or not (in this case the first face and it is aversive)**      
+         10178	9	Picture	face_on	457123	0	1	20164	3	0	next	other	0    
+         10178	9	Response	2	457371	248	1  
+         10178	9	Manual	Response2	477123	20000  
+         10178	10	Picture	face_on	477287	0	2	20165	3	0	next	other	0  
+         10178	10	Pulse	1	486970	9683	1  
+         10178	10	Manual	pulseCount_10	497287	20000  
+         10178	11	Picture	face_on	497452	0	1	20165	2	0	next	other	0  
+         **10178	11	Sound	aversive_tone_on	507452	10000	2			10000		other	0  **    
+         **This is where the aversive sound is played**    
+         10178	11	Pulse	1	516969	19517	1  
+         10178	11	Manual	pulseCount_11	517543	20091  
+         10178	11	Manual	cross	517544	20092    
+         10178	12	Manual	Trial_2	537550	19933  
+         10178	12	Manual	what_face_1077_tone	537550	19933  
+         10178	13	Picture	face_on	537615	0	1	20165	2	0	next	other	0  
+         10178	13	Pulse	1	546969	9354	1  
+         10178	13	Manual	pulseCount_12	557615	20000  
+         10178	14	Picture	face_on	557780	0	1	20164	2	0	next	other	0  
+         10178	14	Pulse	1	576967	19187	1  
+         10178	14	Manual	pulseCount_13	577780	20000  
+         10178	15	Picture	face_on	577944	0	1	20165	2	0	next	other	0  
+         10178	15	Sound	aversive_tone_on	587944	10000	2			10000		other	0  
+         10178	15	Manual	cross	598040	20096  
+         **............ I have deleted the middle here for space ....................   **    
+         10178	50	Pulse	1	1356956	19585	1  
+         10178	50	Manual	pulseCount_39	1357418	20047  
+         10178	50	Manual	cross	1357418	20047  
+         10178	51	Manual	cross	1377420	19884  
+         10178	52	Manual	pulseCount_40	1386955	9421  
+         10178	52	Pulse	1	1386955	9421	1  
+         **10178	53	Manual	green_cross	1397699	190**  
+         **This is a catch trial**   
+         **10178	53	Manual	Response2	1408035	10526**    
+         **This records if the participant responded (pressed the scroll-wheel as instructed) to the catch trial**    
+         10178	53	Response	2	1408035	10526	1  
+         10178	54	Manual	pulseCount_41	1416954	8757  
+         **............ I have deleted the middle here for space ....................   **    
+         10178	249	Manual	events_complete	5337652	20000  
+         10178	250	Pulse	1	5346866	9049	1  
+         10178	251	Pulse	1	5376865	8884	1  
+         **10178	251	Manual	flashing_screen	5397981	30000**  
+         **Flashing screen at end of the task**    
+         10178	252	Pulse	1	5406864	8719	1  
+         10178	252	Pulse	1	5436863	38718	1  
+         10178	252	Pulse	1	5466863	68718	1  
+         10178	252	Manual	End_of_task	5478145	80000  
 
 
 

@@ -1,8 +1,8 @@
 # Motivation:  
 
-To detail the fMRI Fear Conditioning paradigm (focusing on version3/design3) that was created and run for CONTE, both run1 and run2 (reversal). Ratings and other associated fMRI task files are detailed in the wiki ---.    
+To detail the fMRI Fear Conditioning paradigm (version3/design3 unless otherwise specified) that was created and run for CONTE, both run1 and run2 (reversal). Ratings and other associated fMRI task files are detailed in the wiki ---.    
 
-# Task Design Overview (for task version3):  
+# Task Design Overview:  
 
 During the run1 conditioning run, participants were conditioned using the paradigm described below. Fear conditioning was achieved in CONTE using a novel social aversion fMRI task where neutral male faces were paired with either no tone, creating a neutrally-conditioned stimulus (CS-), or with an aversive scream with a 50% contingency creating an aversively-conditioned stimulus (CS+) with both trials where the scream was present (CS+paired; CS+p) or not present (CS+unpaired; CS+u). The face stimulus is present on the screen for 6 total seconds. The scream that occurs during the CS+p trials is present for the last second of the trial so that the face is on for 5 seconds alone, then for 1 second concurrently with the scream. There were 24 CS- trials, 12 CS+p trials, and 12 CS+u trials in each run. Each run also includes "catch trials" or trials where the cross-hair will turn green on the screen and the participant is asked to press a scroll-wheel button. There are 8 of these trials and they are used in fMRI QA to determine alertness during the task. Each run last approximately 10 minutes. 
 
@@ -12,7 +12,7 @@ There was then a subsequent reversal run (run2), which followed the same paradig
 
 There were four differing orders or versions of the design3 task which will be described below. Note this wiki focuses on the design3 or version3 fMRI task. There were two previous fMRI designs used earlier in the study (version1 and version2) that will also be described in more detail below.  
 
-# Task Design Order (for task version3):  
+# Task Design Order:  
 
 The fear conditioning paradigm had four different orders (identified by the "Pairing number" and "event array") which each participant was assigned to in a counter-balanced manner prior to the scan. This order determined which of the face stimuli (actor face 1077 or actor face 1086) would be aversively conditioned and also determined if the aversive or neutrally conditioned stimulus would appear first in the task.  
 
@@ -138,7 +138,7 @@ All the information you need about a participant's fMRI fear conditioning run ca
 
 Note: the naming convention of the fear conditioning logfiles will sometimes be incorrect (i.e. they may mention "Pairing0" in the name when the participant is not pairing 0). The safest way to determine order is by looking in the log file itself for the first face stimulus (face1077 or face1086 and pairing aversive or notone).  
 
-If the variable 'imagetype' described in the section above were the only array used to define what is displayed at each stimulus event, we would not be able to play the aversive tone only 50% of the time the aversive face is displayed. In order to control the presentation of the tone systematically, another array, “event” is created. "Event" controls the type of trial is displayed to the participant. The event array consists of the numbers 0,1,2,3,4, each with a unique meaning.      
+If the variable 'imagetype' described above were the only array used to define what is displayed at each stimulus event, we would not be able to play the aversive tone only 50% of the time the aversive face is displayed. In order to control the presentation of the tone systematically, another array, “event” is created. "Event" controls the type of trial is displayed to the participant. The event array consists of the numbers 0,1,2,3,4, each with a unique meaning.      
 
 * "0" corresponds to a crosshair trial.  
 * “1” corresponds to a trial where the stimulus is muted  
@@ -239,18 +239,22 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
          10178	252	Pulse	1	5406864	8719	1  
          10178	252	Pulse	1	5436863	38718	1  
          10178	252	Pulse	1	5466863	68718	1  
-         10178	252	Manual	End_of_task	5478145	80000  
-
-
-
-
-
+         10178	252	Manual	End_of_task	5478145	80000    
 
 
 # Previous Designs (version1 and version2):    
 
-per jeff there are various errors at different times.  for early “V3” subjects (who confusingly may have version names like v5) there was sometimes a wrong log file, e.g., the face in the log file was wrong and these however, for v6 there was a bug in the counterbalancing mechanism.  this mechanism worked by saving out a file with the subject’s order (0,1,2, or 3) and the subject id, and it was meant to advance around the cycle petra's redcap records these v5 v6 versions but not sure if it is noted what differentiates them. 
+There are several differences between version1, version2, and version3 of the fear conditioning task. Note: differences in ratings and other aspects of the study are recorded in their respective wikis.   
 
+## Version1:  
+
+* There was a tone that accompanied the neutral stimulus, it was a tug boat noise.  
+* 
+
+
+# Known Version3 Errors:    
+
+per jeff there are various errors at different times.  for early “V3” subjects (who confusingly may have version names like v5) there was sometimes a wrong log file, e.g., the face in the log file was wrong and these however, for v6 there was a bug in the counterbalancing mechanism.  this mechanism worked by saving out a file with the subject’s order (0,1,2, or 3) and the subject id, and it was meant to advance around the cycle petra's redcap records these v5 v6 versions but not sure if it is noted what differentiates them. 
 
 
 

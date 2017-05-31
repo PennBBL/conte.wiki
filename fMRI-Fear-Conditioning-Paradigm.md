@@ -49,15 +49,6 @@ So the mapping from "event array" to "Pairing number" to "fMRI order" is as foll
    
 # Task Stimulus Timing:  
 
-If the variable 'imagetype' described above were the only array used to define what is displayed at each stimulus event, we would not be able to play the aversive tone only 50% of the time the aversive face is displayed. In order to control the presentation of the tone systematically, another array, “event” is created. "Event" controls the type of trial is displayed to the participant. The event array consists of the numbers 0,1,2,3,4, each with a unique meaning.  
-
-* "0" corresponds to a crosshair trial.  
-* “1” corresponds to a trial where the stimulus is muted  
-     * i.e., if the current imageType is 2, and we are in pairing 1, no tone will result, even though imageType = 2 is associated with an aversive tone.  
-* “2” corresponds to a trial where the corresponding imageType is displayed as is, with all its associated characteristics.  
-* “3” corresponds to a ‘catch’ trial, where the cross hair turns green and the user is prompted to press the response button.  
-* “4” corresponds to a ‘buffer’ trial, added for convenience, that allows event types 1 and 2 to be lengthened to multiple 2 second chunks.  
-
 For each order, the files of stimulus times (stick files) are saved in /data/joy/BBL/studies/conte/fmriDesignFiles in directories for both orders (order0_2 and order1_3). Each face stimulus file is named with the face presentation order (1 or 2), the condition of the face (aversive or notone/neutral), and the model that the timing uses (i.e. mini block, split half, etc.). For example, face1_aversive_mini_block.txt corresponds to order0_2 because the first face to be presented (face1) is the aversive face (aversive) and the timing is used to model a mini block design. The first column denotes the stimulus onset times, the second column is the length of time the stimulus is present on the screen and the third column is a timing model column (this will be 1 except in linear timing models). See the face1_aversive_mini_block.txt stick file for order0_2 below.   
 
        6         6       1   
@@ -79,63 +70,74 @@ Note run1 and run2 reversal tasks have different timings. So any_stim timings ar
 
 See each stick file for timing of stimuli.  
 
-# Task Stimulus Order and Logfiles:  
+# Task Stimulus Order:    
 
 Below is a table that details the ordering of the face stimuli for each order for all 48 trials. Catch trials precedes face stimulus trials: 11, 12, 20, 25, 33, 38, 43, 46.       
 
        Trial	Order 0_2      Order 1_3  
-       1	CS+p	       CS-  
-       2CS+p	       CS-  
-       3CS-	       CS+p  
-       4CS-	       CS+p  
-       5CS+u	       CS-  
-       6CS+u	       CS-  
-       7CS-	       CS+u  
-       8	CS-	       CS+u  
-       9CS-	       CS+p  
-       10CS+p	       CS-  
-       11CS-	       CS+p  
-       12CS+p	       CS-  
-       13CS-	       CS+p  
-       14CS-CS+u  
-       15CS+uCS-  
-       16	 CS-	       CS+u  
-       17	 CS+u	       CS-  
-       18	 CS-	       CS+u  
-       19	 CS+u	       CS-  
-       20	 CS+u	       CS-     
-       21	 CS+u	       CS-   
-       22	 CS+p	       CS-   
-       23	 CS-	       CS+p  
-       24	 CS+p	       CS-   
-       25	 CS-	       CS+u   
-       26	 CS-	       CS+u   
-       27	 CS+p	       CS-  
-       28	 CS+u	       CS-  
-       29	 CS+p	       CS-  
-       30	 CS-	       CS+u  
-       31	 CS-	       CS+p  
-       32	 CS-	       CS+u  
-       33	 CS+p	       CS-  
-       34	 CS-	       CS+p  
-       35	 CS+u	       CS-  
-       36	 CS+p	       CS-  
-       37	 CS+u	       CS-  
-       38	 CS-	       CS+p  
-       39	 CS+u	       CS-  
-       40	 CS-	       CS+u  
-       41	 CS-	       CS+p  
-       42	 CS-	       CS+u  
-       43	 CS-	       CS+u  
-       44	 CS+p	       CS-  
-       45	 CS-	       CS+p  
-       46	 CS+u	       CS-  
-       47	 CS+p	       CS-  
-       48	 CS-	       CS+p    
+       1	     CS+pCS-  
+       2         CS+pCS-  
+       3         CS-CS+p  
+       4         CS-CS+p  
+       5         CS+uCS-  
+       6         CS+uCS-  
+       7         CS-CS+u  
+       8	     CS-CS+u  
+       9         CS-CS+p  
+       10        CS+pCS-  
+       11        CS-CS+p  
+       12        CS+pCS-  
+       13        CS-CS+p  
+       14        CS-CS+u  
+       15        CS+uCS-  
+       16        CS-CS+u  
+       17        CS+uCS-  
+       18        CS-CS+u  
+       19        CS+uCS-  
+       20        CS+uCS-     
+       21        CS+uCS-   
+       22        CS+pCS-   
+       23        CS-CS+p  
+       24        CS+pCS-   
+       25        CS-CS+u   
+       26        CS-CS+u   
+       27        CS+pCS-  
+       28        CS+uCS-  
+       29        CS+pCS-  
+       30        CS-CS+u  
+       31        CS-CS+p  
+       32        CS-CS+u  
+       33        CS+pCS-  
+       34        CS-CS+p  
+       35        CS+uCS-  
+       36        CS+pCS-  
+       37        CS+uCS-  
+       38        CS-CS+p  
+       39        CS+uCS-  
+       40        CS-CS+u  
+       41        CS-CS+p  
+       42        CS-CS+u  
+       43        CS-CS+u  
+       44        CS+pCS-  
+       45        CS-CS+p  
+       46        CS+uCS-  
+       47        CS+pCS-  
+       48        CS-CS+p    
+
+# Logfiles:  
 
 All the information you need about a participant's fMRI fear conditioning run can be gained from the logfile that is output automatically by the presentation code. The output for run1 fear conditioning is in [scanid]-fearConditioning_run1_wheel.log and in [scanid]-fearConditioning_rev_wheel.log for run2 reversal. Both of these files are saved in xnat under the fear conditioning run associated files portion, and are downloaded with the download script detailed in ---- wiki. 
 
-Note: the naming convention of the fear conditioning logfiles will sometimes be incorrect (i.e. they may mention "Pairing0" in the name when the participant is not pairing 0). The safest way to determine order is by looking in the log file itself for the first face stimulus (face1077 or face1086 and pairing aversive or notone).      
+Note: the naming convention of the fear conditioning logfiles will sometimes be incorrect (i.e. they may mention "Pairing0" in the name when the participant is not pairing 0). The safest way to determine order is by looking in the log file itself for the first face stimulus (face1077 or face1086 and pairing aversive or notone).  
+
+If the variable 'imagetype' described in the section above were the only array used to define what is displayed at each stimulus event, we would not be able to play the aversive tone only 50% of the time the aversive face is displayed. In order to control the presentation of the tone systematically, another array, “event” is created. "Event" controls the type of trial is displayed to the participant. The event array consists of the numbers 0,1,2,3,4, each with a unique meaning.      
+
+* "0" corresponds to a crosshair trial.  
+* “1” corresponds to a trial where the stimulus is muted  
+     * i.e., if the current imageType is 2, and we are in pairing 1, no tone will result, even though imageType = 2 is associated with an aversive tone.  
+* “2” corresponds to a trial where the corresponding imageType is displayed as is, with all its associated characteristics.  
+* “3” corresponds to a ‘catch’ trial, where the cross hair turns green and the user is prompted to press the response button.  
+* “4” corresponds to a ‘buffer’ trial, added for convenience, that allows event types 1 and 2 to be lengthened to multiple 2 second chunks.       
 
 Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles are very long so I have detailed the important lines by annotating them below. I have also deleted the bulk of the middle of the logfile to save space.     
 

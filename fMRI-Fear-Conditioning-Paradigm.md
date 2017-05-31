@@ -72,57 +72,65 @@ See each stick file for timing of stimuli.
 
 # Task Stimulus Order:    
 
-Below is a table that details the ordering of the face stimuli for each order for all 48 trials. Catch trials precedes face stimulus trials: 11, 12, 20, 25, 33, 38, 43, 46.       
+Below is a table that details the ordering of the face stimuli for each order for all 48 trials:  
 
-       Trial	Order 0_2      Order 1_3  
-       1	     CS+pCS-  
-       2         CS+pCS-  
-       3         CS-CS+p  
-       4         CS-CS+p  
-       5         CS+uCS-  
-       6         CS+uCS-  
-       7         CS-CS+u  
-       8	     CS-CS+u  
-       9         CS-CS+p  
-       10        CS+pCS-  
-       11        CS-CS+p  
-       12        CS+pCS-  
-       13        CS-CS+p  
-       14        CS-CS+u  
-       15        CS+uCS-  
-       16        CS-CS+u  
-       17        CS+uCS-  
-       18        CS-CS+u  
-       19        CS+uCS-  
-       20        CS+uCS-     
-       21        CS+uCS-   
-       22        CS+pCS-   
-       23        CS-CS+p  
-       24        CS+pCS-   
-       25        CS-CS+u   
-       26        CS-CS+u   
-       27        CS+pCS-  
-       28        CS+uCS-  
-       29        CS+pCS-  
-       30        CS-CS+u  
-       31        CS-CS+p  
-       32        CS-CS+u  
-       33        CS+pCS-  
-       34        CS-CS+p  
-       35        CS+uCS-  
-       36        CS+pCS-  
-       37        CS+uCS-  
-       38        CS-CS+p  
-       39        CS+uCS-  
-       40        CS-CS+u  
-       41        CS-CS+p  
-       42        CS-CS+u  
-       43        CS-CS+u  
-       44        CS+pCS-  
-       45        CS-CS+p  
-       46        CS+uCS-  
-       47        CS+pCS-  
-       48        CS-CS+p    
+       Trial   Order 0_2    Order 1_3  
+       1	     CS+p        CS-  
+       2         CS+p        CS-  
+       3         CS-         CS+p  
+       4         CS-         CS+p  
+       5         CS+u        CS-  
+       6         CS+u        CS-  
+       7         CS-         CS+u  
+       8	     CS-         CS+u  
+       9         CS-         CS+p  
+       10        CS+p        CS-  
+              Catch Trial   
+       11        CS-         CS+p  
+              Catch Trial    
+       12        CS+p        CS-  
+       13        CS-         CS+p  
+       14        CS-         CS+u  
+       15        CS+u        CS-  
+       16        CS-         CS+u  
+       17        CS+u        CS-  
+       18        CS-         CS+u  
+       19        CS+u        CS-  
+              Catch Trial   
+       20        CS+u        CS-     
+       21        CS+u        CS-   
+       22        CS+p        CS-   
+       23        CS-         CS+p  
+       24        CS+p        CS-   
+              Catch Trial   
+       25        CS-         CS+u   
+       26        CS-         CS+u   
+       27        CS+p        CS-  
+       28        CS+u        CS-  
+       29        CS+p        CS-  
+       30        CS-         CS+u  
+       31        CS-         CS+p  
+       32        CS-         CS+u  
+              Catch Trial   
+       33        CS+p        CS-  
+       34        CS-         CS+p  
+       35        CS+u        CS-  
+       36        CS+p        CS-  
+       37        CS+u        CS-  
+              Catch Trial   
+       38        CS-         CS+p  
+       39        CS+u        CS-  
+       40        CS-         CS+u  
+       41        CS-         CS+p  
+       42        CS-         CS+u  
+              Catch Trial   
+       43        CS-         CS+u  
+       44        CS+p        CS-  
+       45        CS-         CS+p  
+              Catch Trial   
+       46        CS+u        CS-  
+       47        CS+p        CS-  
+       48        CS-         CS+p    
 
 # Logfiles:  
 

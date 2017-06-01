@@ -35,8 +35,25 @@ The mini block model consists of 32 first-level or subject-level contrasts:
 
 # ROI Selection:  
 
-ROI's were chosen on an _a priori_ basis  
+The three main ROI's used for analyses were the ventromedial prefrontal cortex (vmPFC), bilateral anterior insular cortex (AIC), and bilateral amygdala. ROI's were chosen on an _a priori_ basis from the CONTE grant as well as based on prior fear conditioning literature (see ["Fullana et al. 2016"](https://www.ncbi.nlm.nih.gov/pubmed/26122585) for more details).  
+
+ROI's were created in several different ways however the final ROI segmentation was created using ["neurosynth"](http://neurosynth.org/) in the following manner:  
+
+**vmPFC:**  
+
+The final vmPFC ROI is saved here: 
+
+**AIC:**  
+
+The final AIC bilateral ROI is saved here:  
+
+**Amygdala:**     
+
+The final amygdala bilateral ROI is saved here:  
 
 # PPI:    
 
+
+
 # Randomise:  
+

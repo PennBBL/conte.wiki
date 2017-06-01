@@ -1,6 +1,6 @@
 # Motivation:  
 
-To detail the fMRI Fear Conditioning paradigm (version3/design3 unless otherwise specified) that was created and run for CONTE, both run1 and run2 (reversal). Ratings and other associated fMRI task files are detailed in the wiki ---.    
+To detail the fMRI Fear Conditioning paradigm (version3/design3 unless otherwise specified) that was created and run for CONTE, both run1 and run2 (reversal). Behavioral Ratings are detailed in the wiki ["fMRI Fear Conditioning Ratings"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Ratings).      
 
 # Task Design Overview:  
 
@@ -244,12 +244,13 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
 
 # QA procedures:  
 
-## Catch Trial Behavioral QA:  
-
 ## Motion:  
+
+Motion was extracted by running FSL feat and examining the "prefiltered_func_data_mcf_rel_mean.rms" file in their feat output. If motion was greater than 0.3, the participant was excluded. Six total subjects (1 NC, 2 CR, 2 P) were excluded based on run1 high motion. 
 
 ## Sleepiness:  
 
+The participant's alertness during the task was also considered by reading any notes by the scan acquisition team in Oracle regarding if the participant fell asleep or not. Only one participant (CR group) was excluded based on falling asleep.    
 
 
 # Previous Designs (version1 and version2):    
@@ -264,7 +265,7 @@ There are several differences between version1, version2, and version3 of the fe
 
 # Known Version3 Errors:    
 
-per jeff there are various errors at different times.  for early “V3” subjects (who confusingly may have version names like v5) there was sometimes a wrong log file, e.g., the face in the log file was wrong and these however, for v6 there was a bug in the counterbalancing mechanism.  this mechanism worked by saving out a file with the subject’s order (0,1,2, or 3) and the subject id, and it was meant to advance around the cycle petra's redcap records these v5 v6 versions but not sure if it is noted what differentiates them. 
+As per Jeff Valdez: for early “V3” subjects (who confusingly may have version names like v5) there was sometimes a wrong log file, e.g., the face in the log file was wrong and these however, for v6 there was a bug in the counterbalancing mechanism.  this mechanism worked by saving out a file with the subject’s order (0,1,2, or 3) and the subject id, and it was meant to advance around the cycle Petra's redcap records these v5 v6 versions but not sure if it is noted what differentiates them.  
 
 
 

@@ -108,12 +108,7 @@ Question 10: "How confident are you that this face was presented with a scream m
 
 # Ratings Processing:  
 
-#convert questions of arousal and confidence to 0-100 (add 420 to answer and then divide by 8.4)
-#convert questions of valence (friendly, positive emotion, positive feeling) to -100 - 100 (divide answer by 4.2)
-#convert accuracy question to 0-100 (0 is incorrect; 100 is correct) (convert q9 column 140 to 1086 and -140 to 1077 then check for match with aversive face column then change answer to correct (100) and incorrect (0))
-#Arousal and confidence (pre Q's: Q4, Q8; post Q's: Q4, Q8, Q10)
-#Valence (pre Q's: Q1, Q2, Q3, Q5, Q6, Q7; post Q's: Q1, Q2, Q3, Q5, Q6, Q7)
-#Accuracy question (post Q9)
+
 
 ## Pre Scan Ratings:  
 

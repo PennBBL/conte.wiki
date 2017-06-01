@@ -112,6 +112,12 @@ Question 10: "How confident are you that this face was presented with a scream m
 
 ## Pre Scan Ratings:  
 
+### Script:  
+
+### Output:  
+
+### Process:  
+
 ## Post Scan Ratings:  
 
 

@@ -242,6 +242,16 @@ Below is an example logfile for a pairing 0 run1 fear conditioning run. Logfiles
          10178	252	Manual	End_of_task	5478145	80000    
 
 
+# QA procedures:  
+
+## Catch Trial Behavioral QA:  
+
+## Motion:  
+
+## Sleepiness:  
+
+
+
 # Previous Designs (version1 and version2):    
 
 There are several differences between version1, version2, and version3 of the fear conditioning task. Note: differences in ratings and other aspects of the study are recorded in their respective wikis.   

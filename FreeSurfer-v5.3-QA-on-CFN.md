@@ -84,9 +84,9 @@ All output from the QA pipeline:
  * Right hemisphere Euler number csv (subject specific)
    * //data/joy/BBL/studies/conte/processedData/freesurfer/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/all.flags.csv
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/all.flags.n[subjnum].csv  
  * CNR and euler number flags csv  
-   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr_euler_flags.csv  
+   * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr_euler_flags_n[subjnum].csv  
  * SNR csv 
    * /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/snr.txt  
  * Summary csv of automatic QA flags   
@@ -141,7 +141,7 @@ Example:
   * Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)  
-     * full path of directory where csv should be output (output_dir)  
+     * full path of directory where csv should be output (OUTPUT_DIR)  
 
 **Steps:**  
 
@@ -233,7 +233,7 @@ Example:
    *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh
        * subject list (slist) (/data/joy/BBL/studies/conte/subjectData/design3FullSubjectList.txt)
        * subject bblid specific directory (SUBJECTS_DIR)
-       * full path to directory where files should be output (output_dir)  
+       * full path to directory where files should be output (OUTPUT_DIR)  
    * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
 
 **Steps:**  
@@ -308,6 +308,7 @@ Example:
   * The methods for this script were obtained from Chalavi, et al, BMC medical Imaging, 2012. doi:10.1186/1471-2342-12-27. [http://www.biomedcentral.com/1471-2342/12/27](http://www.biomedcentral.com/1471-2342/12/27)  
 
 ### Flag subjects based on whether they are an outlier (>2sd) in any of the following fields  
+
 **Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/flag_outliers.R  
 
 **Requires:**  
@@ -455,37 +456,31 @@ Example:
 
 8)  Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD    
 
-        #subset data to only those in list and then also exclude any one that failed manual qa from that list  
-        subset.data.mean<-full[full$scanid %in% calc_subset_list$datexscanid,]  
-        subset.data.mean$scanid_short<- calc_subset_list$scanid[match(subset.data.mean$scanid,calc_subset_list$datexscanid)]  
-        subset.data.mean$average_manual_qa<- manual_t1_qa$averageManualRating[match(subset.data.mean$scanid_short,manual_t1_qa$scanid)]  
-           
-        subset.data.mean<- subset.data.mean[! subset.data.mean$average_manual_qa=="0",]  
-           
-        mean_names<- c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol", "cnr","snr")  
-           
-        tmp_mean<-data.frame(matrix(NA, nrow=(nrow(full)),ncol=length(mean_names)+1))  
-        tmp_mean[1]<- full$scanid  
-        colnames(tmp_mean)[1]<-"scanid"  
-        colnames(tmp_mean)[2:ncol(tmp_mean)]<- mean_names  
-           
-        #then calculate the 2SD cut off for each mean and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh)    
+          thickness.data.mean<-full  
+                        
+          mean_names<- c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol", "cnr","snr")  
+             
+          tmp_mean<-data.frame(matrix(NA, nrow=(nrow(full)),ncol=length(mean_names)+1))  
+          tmp_mean[1]<- full$scanid  
+          colnames(tmp_mean)[1]<-"scanid"   
+          colnames(tmp_mean)[2:ncol(tmp_mean)]<- mean_names  
             
-        for (i in mean_names){    
-              
-           sd_thresh<-(sdthresh*(sd(subset.data.mean[,i])))  
+          #then calculate the 2SD cut off for each mean and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh)   
                
-           sd_above_value<- mean(subset.data.mean[,i])+sd_thresh  
-           sd_below_value<- mean(subset.data.mean[,i])-sd_thresh  
-                          
-           tmp_mean[i]<- "0"  
-           tmp_mean[i][full[i]>sd_above_value]<- "1"  
-           tmp_mean[i][full[i]<sd_below_value]<- "1"  
-               
-        }  
-        colnames(tmp_mean)[2:ncol(tmp_mean)]<- c(paste(mean_names, 'outlier', sep="_"))  
-                  
- 
+          for (i in mean_names){  
+                
+             sd_thresh<-(sdthresh*(sd(thickness.data.mean[,i])))  
+                 
+             sd_above_value<- mean(thickness.data.mean[,i])+sd_thresh  
+             sd_below_value<- mean(thickness.data.mean[,i])-sd_thresh  
+                         
+             tmp_mean[i]<- "0"  
+             tmp_mean[i][full[i]>sd_above_value]<- "1"  
+             tmp_mean[i][full[i]<sd_below_value]<- "1"  
+                         
+          }  
+          colnames(tmp_mean)[2:ncol(tmp_mean)]<- c(paste(mean_names, 'outlier', sep="_"))  
+
 9)  Merge the thickness outliers into the full data file  
 
         thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]  
@@ -504,32 +499,31 @@ Example:
 
     `flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]`  
 
-11)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv   
+11)  Write the outlier file to /data/joy/BBL/studies/conte/subjectData/freesurfer/stats/all.flags.n[subjnum].csv  
           
-         noutliers.flags<-grep('noutlier', names(full), value=T)    
-         full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)    
-         write.csv(full, file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), quote=FALSE, row.names=FALSE)    
-         cat('wrote file to', file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), '\n')    
+          noutliers.flags<-grep('noutlier', names(full), value=T)
+          full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)
+          write.csv(full, file.path(stats.dir, paste('all.flags.n' , nrow(full),'.csv', sep='')), quote=FALSE, row.names=FALSE)
+          cat('wrote file to', file.path(stats.dir, paste('all.flags.n' , nrow(full),'.csv', sep='')), '\n')
 
 **Notes:**  
-  * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
-  *  The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA  
+  * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.  
+  *  The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA    
 
 ### Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)  
 **Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/cnr_euler_qa.R  
 
 **Requires:**  
-   *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh
-      * full path to directory where csv's should be output (output_dir)  
+   *  Arguments passed by /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
+      * full path to directory where csv's should be output (output_dir)    
 
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script and read in cnr and euler number csv's  
 
-       #read in data  
-       output.dir<-commandArgs(TRUE)[1]  
-       cnr_data<- read.csv(paste(output.dir,"/cnr/",subjnum,"_cnr_buckner.csv",sep=""))  
-       euler_data<- read.csv(paste(output.dir,"/cnr/",subjnum,"_euler_number.csv",sep=""))  
+        output.dir<-commandArgs(TRUE)[1]  
+        cnr_data<- read.csv(paste(output.dir,"/cnr/cnr_buckner.csv",sep=""))  
+        euler_data<- read.csv(paste(output.dir,"/cnr/euler_number.csv",sep=""))  
 
 2) Merge the files together into one data file and exclude the subjects that failed freesurfer processing  
 
@@ -537,92 +531,76 @@ Example:
        data<- cnr_data  
        data$left_euler<- euler_data$left_euler[match(data$scanid,euler_data$scanid)]  
        data$right_euler<- euler_data$right_euler[match(data$scanid,euler_data$scanid)]  
+
+3)  create a data frame with mean values for gray/csf cnr, gray/white cnr, and euler numbers across hemispheres 
+
+       #create a dataframe which will get the flags based on euler and cnr calculations  
+       flags<- data  
+                        
+       #get mean values for gray/csf cnr, gray/white cnr and euler numbers (average across hemispheres)  
+       flags$mean_euler<-(flags$left_euler+flags$right_euler)/2  
+       flags$mean_graycsf_cnr<- (flags$graycsflh+flags$graycsfrh)/2  
+       flags$mean_graywhite_cnr<- (flags$graywhitelh+flags$graywhiterh)/2  
+                       
+       #subset data frame to only IDs and averages  
+       flags<- flags[,c(1,2,10:12)]      
+
+9) create variables to be used as cutoff values for cnr and euler number flagging qa (mean - 2 SD)   
+
+       graycsf_cutoff<- mean(flags$mean_graycsf_cnr-(2*sd(flags$mean_graycsf_cnr,na.rm=T)),na.rm=T)  
+       graywhite_cutoff<- mean(flags$mean_graywhite_cnr-(2*sd(flags$mean_graywhite_cnr,na.rm=T)),na.rm=T)  
+       euler_cutoff<- mean(flags$mean_euler-(2*sd(flags$mean_euler,na.rm=T)),na.rm=T)  
+
+
+10) flag subjects for each measure based on mean - 2 SD cutoff (binary flagged [1=yes, 0=no] column)  
+
+       #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)  
+       flags$graycsf_flag<- NA  
+       flags$graywhite_flag<- NA  
+       flags$euler_flag<- NA  
+                        
+       #remove any subjects with no data  
+       flags<- flags[! is.na(flags$mean_euler),]  
+          
+       for (i in 1:nrow(flags)){  
+         if (flags$mean_graycsf_cnr[i]<= graycsf_cutoff){  
+       flags$graycsf_flag[i]<- 1  
+       } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){  
+       flags$graycsf_flag[i]<- 0   
+       }  
+                 
+       if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){  
+         flags$graywhite_flag[i]<- 1  
+       } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){  
+         flags$graywhite_flag[i]<- 0   
+       }   
+                        
+       if (flags$mean_euler[i]<=euler_cutoff){  
+         flags$euler_flag[i]<- 1  
+       } else if (flags$mean_euler[i]>euler_cutoff){  
+         flags$euler_flag[i]<- 0   
+       }  
+          
+       } # for (i in 1:nrow(flags)){  
+
+
+11) create a total outliers column in the data (which sums the number of flags across measures for each subject) and a binary flagged column which gets a 1 for a subject if there is at least 1 flagged measure for that subject and a 0 if there were no outliers in any measure for that subject  
+
+       #subset data frame to only IDs and flags  
+       flags<- flags[,c(1,2,6:8)]  
                 
-4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n#.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing  
+       #create a total outliers column which gets the number of total outliers and a column which gets a binary flag 1=yes, 0=no  
+       flags$total_outliers<- NA  
+       x<- cbind(flags$graycsf_flag,flags$graywhite_flag,flags$euler_flag)  
+       flags$total_outliers<- apply(x,1,sum)  
+       flags$flagged<- flags$total_outliers  
+       flags$flagged[flags$flagged>0]<- 1  
+                
+       nsubj<- nrow(flags)  
 
-         #read in auto qa csv  
-         auto_qa<- read.csv(paste("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.",subjnum,".csv",sep=""))  
-                  
-         #subset auto qa to exclude those that failed freesurfer  
-         auto_qa$scanid_short<-substring(auto_qa$scanid,10,100)  
+13) write out flagged csv     
 
-
-8)  create a data frame with mean values for gray/csf cnr, gray/white cnr, and euler numbers across hemispheres 
-
-        #create a dataframe which will get the flags based on euler and cnr calculations      
-        flags<- data      
-                             
-        #get mean values for gray/csf cnr, gray/white cnr and euler numbers (average across hemispheres)      
-        flags$mean_euler<-(flags$left_euler+flags$right_euler)/2      
-        flags$mean_graycsf_cnr<- (flags$graycsflh+flags$graycsfrh)/2      
-        flags$mean_graywhite_cnr<- (flags$graywhitelh+flags$graywhiterh)/2      
-                                   
-        #subset data frame to only IDs and averages      
-        flags<- flags[,c(1,2,11:13)]       
-
-9) create variables to be used as cutoff values for cnr and euler number flagging qa (mean - 2 SD)  
-
-        #create variables that get the standard deviation for GO1 cnr and euler number averages  
-        graycsf_cutoff<- mean(flags_go1$mean_graycsf_cnr-(2*sd(flags_go1$mean_graycsf_cnr)))  
-        graywhite_cutoff<- mean(flags_go1$mean_graywhite_cnr-(2*sd(flags_go1$mean_graywhite_cnr)))  
-        euler_cutoff<- mean(flags_go1$mean_euler-(2*sd(flags_go1$mean_euler)))  
-
-
-10) flag subjects for each measure based on mean - 2 SD cutoff (binary flagged [1=yes, 0=no] column)
-
-        #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)   
-        flags$graycsf_flag<- NA   
-        flags$graywhite_flag<- NA   
-        flags$euler_flag<- NA   
-                            
-        for (i in 1:nrow(flags)){   
-          if (flags$mean_graycsf_cnr[i]<=graycsf_cutoff){   
-            flags$graycsf_flag[i]<- 1   
-          } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){   
-            flags$graycsf_flag[i]<- 0    
-          }   
-          if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){  
-            flags$graywhite_flag[i]<- 1  
-          } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){    
-           flags$graywhite_flag[i]<- 0     
-          }    
-          if (flags$mean_euler[i]<=euler_cutoff){  
-            flags$euler_flag[i]<- 1    
-          } else if (flags$mean_euler[i]>euler_cutoff){    
-            flags$euler_flag[i]<- 0     
-          }   
-                    
-        } # for (i in 1:nrow(flags)){    
-
-
-11) Merge in auto qa number of outliers roi thickness flags  
-
-`flags$noutliers.thickness.rois_outlier<- auto_qa$noutliers.thickness.rois_outlier[match(flags$scanid,auto_qa$scanid)]`  
-
-12) create a total outliers column in the data (which sums the number of flags across measures for each subject) and a binary flagged column which gets a 1 for a subject if there is at least 1 flagged measure for that subject and a 0 if there were no outliers in any measure for that subject  
-
-        #subset data frame to only IDs and flags      
-        flags<- flags[,c(1,2,6:9)]      
-                                                
-        #create a total outliers column which gets the number of total outliers and a column which gets a binary flag 1=yes, 0=no  
-        flags$total_outliers<- NA  
-        x<- cbind(flags$graycsf_flag,flags$graywhite_flag,flags$euler_flag,flags$noutliers.thickness.rois_outlier)    
-        flags$total_outliers<- apply(x,1,sum)    
-        flags$flagged<- flags$total_outliers    
-        flags$flagged[flags$flagged>0]<- 1    
-
-13) write out flagged csv (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n1601.csv)  
-
-`write.csv(flags,paste("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_",subjnum,".csv",sep=""))`      
-
-14) creates tables with number of subjects flagged based on the cnr/euler number qa flags by diagnosis and by age to check the biases of the qa flagging procedure towards age or diagnosis    
-        
-        data2$flagged<- flags$flagged[match(data2$bblid,flags$bblid)]      
-                                                        
-        table(data2$flagged,data2$dxpmr4)      
-        table(data2$flagged,data2$age)      
-        mean(data2$age[data2$flagged==1])        
-
+`write.csv(flags,paste("/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr_euler_flags_n",nsubj,".csv",sep=""))`       
 
 ### Create SNR csv  
 **Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
@@ -645,7 +623,7 @@ Example:
         echo $(sed -n "$(echo $i +2 | bc)p" temp.txt | cut -f1)    
         done > temp3.txt   
 
-4)  append each subject's snr data into the snr.txt file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_snr.txt)  
+4)  append each subject's snr data into the snr.txt file (/data/joy/BBL/studies/conte/subjectData/freesurfer/stats/cnr/snr.txt)  
 
 `paste temp2.txt temp3.txt > $output_dir/cnr/snr.txt`  
 
@@ -657,14 +635,15 @@ Example:
  * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)  
 
 ### Create automatic QA flag summary csv   
+
 **Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/QA.sh  
 
 **Steps:**  
 
 1) create variables for the automatic qa output of flags and cnr/euler number output    
 
-`go1_flag=$output_dir/all.flags.go1.based."$subjnum".csv`  
-`euler_flag=$output_dir/cnr_euler_flags_go1_based_"$subjnum".csv`  
+       auto_flag=$output_dir/all.flags.n103.csv  
+       euler_flag=$output_dir/cnr_euler_flags_n102.csv    
 
 **Script:** /data/joy/BBL/projects/conteReproc2017/freesurfer/sum_flags_auto_qa.R        
 
@@ -676,7 +655,7 @@ Example:
 
 **Steps:**  
 
-1) Sets variables based on those passed by wrapper script and read in automatic qa csv's and t1 qa  
+1) Sets variables based on those passed by wrapper script and read in automatic qa csv's    
 
          output.dir<-commandArgs(TRUE)[1]  
          auto_flag<-read.csv(commandArgs(TRUE)[2])  

@@ -252,6 +252,10 @@ Motion was extracted by running FSL feat and examining the "prefiltered_func_dat
 
 The participant's alertness during the task was also considered by reading any notes by the scan acquisition team in Oracle regarding if the participant fell asleep or not. Only one participant (CR group) was excluded based on falling asleep.    
 
+## Catch Trials:  
+
+
+
 
 # Previous Designs (version1 and version2):    
 

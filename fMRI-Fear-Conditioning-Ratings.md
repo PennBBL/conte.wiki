@@ -107,8 +107,8 @@ Question 10: "How confident are you that this face was presented with a scream m
 
 # Pre Scan Ratings Processing:  
 
-**Wrapper script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/pre/pre_get_ratings_design3.sh   
-    * calls: /data/joy/BBL/projects/conteReproc2017/behavioralRatings/pre/pre_parse_logfiles_ratings_design3.R    
+**Wrapper script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/pre/pre_get_ratings_design3.sh  
+   * calls: /data/joy/BBL/projects/conteReproc2017/behavioralRatings/pre/pre_parse_logfiles_ratings_design3.R    
 
 **Requires:**  
 
@@ -240,18 +240,183 @@ Question 10: "How confident are you that this face was presented with a scream m
         done  
 
 
+# Post Scan Ratings Processing:  
+
+**Wrapper script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_get_ratings_faces.sh   
+   * calls: /data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_parse_logfiles_ratings_faces.R      
+
+**Requires:**  
+
+ * Subject list in the form of a text file (list of bblid/datexscanid)  
+   Example: bblid/datexscanid  
+ * Post scan ratings downloaded from xnat and saved in subject's ratings directory  
+    `/data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*-fearConditioning_run1_wheel_*.log`  
+
+**Output:**  
+
+* Subject-specific conditioning file (with which face was aversive and which neutral)  
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*_run1_faces_data.csv  
+* Subject-specific post scan ratings  
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*_run1_ratings_data.csv   
+* Aggregate subject data with post scan ratings  
+   * /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_ratings_[date].csv  
+* Aggregate subject data with conditioning information (which face was aversive/neutral)  
+   * /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_faces_[date].csv    
+
+### Set variables and pass to logfile script    
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_get_ratings_faces.sh    
+
+1. Create a variable for the date  
+
+        date=`date +%Y-%m-%d`  
+
+2. Loop through the subjects in the subject list and create variables for their ID's, then print the subject being processed to the screen  
+
+        #loop through the design 3 subjects and  
+        for i in `cat /data/joy/BBL/studies/conte/subjectData/design3FullSubjectList.txt`  
+        do  
+                  
+        #create a variable which gets the bblid and scanid and prints the scanid to the screen  
+        bblid=`echo $i | cut -d "/" -f 1`  
+        datexscanid=`echo $i | cut -d "/" -f 2`  
+        scanid=`echo $i | cut -d "x" -f 2`  
+                  
+        echo "Processing subject........" $scanid  
+
+3. create variables for the subjects post scan task ratings and conditioning file downloaded from xnat, and a path to their post scan rating directory  
+
+        path=`ls -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/ratings/post`  
+        rating=`ls -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/ratings/post/*$scanid-Faces_ratings_wheel*.log`   
+        faces=`ls -ltr -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/ratings/post/*$scanid-fearConditioning_run1_wheel*.log | tail -1 | rev | cut -d " " -f1 | rev`   
 
 
+4. Run the R script and pass it the scanid, path to output directory, and post scan task rating and conditioning files    
 
-  
+`/share/apps/R/R-3.1.1/bin/R --file=/data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_parse_logfiles_ratings_faces.R --slave --args "$rating" "$faces" "$scanid" "$path"`    
+
+### Parse Post Ratings logfile  
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_parse_logfiles_ratings_faces.R    
+
+1. Read in post ratings log file, conditioning file, scanid, and path passed by wrapper script  
+
+        args<- commandArgs(TRUE)  
+        data1<- read.table(args[1],fill=T)  
+        data2<- read.table(args[2],fill=T)  
+        scanid<- as.character(args[3])  
+        path<- as.character(args[4])  
+
+2. Rename columns, subset data to Subject, Trial and Code. Then populate the column Trial with trial numbers  
+
+        #rename columns  
+        colnames(data1)<- c("Subject","Trial","Event_Type","Code","Time","TTime")  
+        #subset columns  
+        data1<- data1[,c(1,2,4)]  
+        #create a column called Trial which gets the rows in order (so can re-order data later)  
+        data1$Trial<- as.numeric(1:nrow(data1))  
+        #rename columns  
+        colnames(data2)<- c("Subject","Trial","Event_Type","Code","Time","TTime")  
+        #subset columns  
+        data2<- data2[,c(1,2,4)]  
+        #create a column called Trial which gets the rows in order (so can re-order data later)  
+        data2$Trial<- as.numeric(1:nrow(data2))  
+
+3. Subset and Reshape logfile so have Question and Answer data  
+
+        #find question and answer rows  
+        q<- grep("quest",data1$Code)  
+        a<- grep("ans",data1$Code)  
+        #create two files, one with only question data and one with only answer data  
+        q2<- as.data.frame(data1[q,])  
+        a2<- as.data.frame(data1[a,])  
+        #reorder data files by Trial  
+        q2<- q2[order(q2$Trial),]  
+        a2<- a2[order(a2$Trial),]  
+        #combine two data files so that question and answer are next to eachother  
+        qa<- cbind(q2,a2$Trial,a2$Code)  
+        #create a timepoint column that gets "run1"  
+        qa$Timepoint<- "run1"  
+        #subset data to only Subject, Question, Answer and Timepoint columns  
+        qa<- qa[,c(1,3,5,6)]  
+        #Rename Code and a2$Code columns to Question and Answer  
+        colnames(qa)[2]<- "Question"  
+        colnames(qa)[3]<- "Answer"  
+
+4. Add columns for which face the question was about, convert the answers to numbers since they are factors, and populate a Subject ID column  
+
+        #add column (called Face) for which face goes with which questions  
+        qa$Face<- c(rep("face_1077",4),rep("face_1086",4),"both",NA)  
+        #the answer column needs to be converted to something other than factors  
+        qa$Answer<- as.character(qa$Answer)  
+        qa$Answer<- substring(qa$Answer,4)  
+        qa$Answer<- as.numeric(qa$Answer)  
+
+5. Look at question 9 answer and fills in face cell for question 10 depending on question 9 answer  
+
+        if(qa$Answer[ qa$Question=="quest9"]==-140){  
+        qa$Face[qa$Question=="quest10"]<- "face_1077"  
+        }  
+        if(qa$Answer[ qa$Question=="quest9"]==140){  
+        qa$Face[qa$Question=="quest10"]<- "face_1086"  
+        }  
+
+6. Reshape data so that each question is a column and has the face and answer below it (each subject is in a single row)  
+
+        library(reshape2)  
+        qa<- reshape(qa, timevar="Question",idvar=c("Subject","Timepoint"),direction="wide")  
+
+7. Create Face Condition File which gets the condition of each face (whether it was aversive or neutral)  
+
+        #find face and tone rows  
+        face_1077_condition<- data2[ grep("what_face_1077",data2$Code),]  
+        face_1086_condition<- data2[ grep("what_face_1086",data2$Code),]  
+                   
+        #create a file which gets face conditions  
+        face<- data.frame(Subject=scanid,Timepoint="run1",face_1077_condition=NA,face_1086_condition=NA)  
+           
+        #populate cells depending on which face is aversive  
+        tone_1077 <- grep("what_face_1077_tone",face_1077_condition$Code)[1]  
+        tone_1086 <- grep("what_face_1086_tone",face_1086_condition$Code)[1]  
+           
+        if(! is.na(tone_1077)==TRUE){  
+          face$face_1077_condition<-"aversive"  
+          face$face_1086_condition<-"neutral"  
+        }   
+        if(! is.na(tone_1086)==TRUE){  
+          face$face_1086_condition<-"aversive"  
+          face$face_1077_condition<-"neutral"  
+        }  
+ 
+8. Save out data for each subject in their output ratings post directory  
+
+       write.csv(qa,paste(path,"/",scanid,"_run1_ratings_data.csv",sep=""))  
+       write.csv(face,paste(path,"/",scanid,"_run1_faces_data.csv",sep=""))   
 
 
+### Create aggregate post scan ratings and conditioning data files    
 
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralRatings/post/run1_get_ratings_faces.sh   
 
+1. Create a file called run1_ratings_date.csv which gets the appropriate column headers    
 
+       echo "Subject,Timepoint,Answer.quest1,Face.quest1,Answer.quest2,Face.quest2,Answer.quest3,Face.quest3,Answer.quest4,Face.quest4,Answer.quest5,Face.quest5,Answer.quest6,Face.quest6,Answer.quest7,Face.quest7,Answer.quest8,Face.quest8,Answer.quest9,Face.quest9,Answer.quest10,Face.quest10" > /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_ratings_"$date".csv  
 
+2. Create a file called run1_faces_date.csv which gets the appropriate column headers    
 
-## Post Scan Ratings:  
+       echo "Subject,Timepoint,face_1077,face_1086" > /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_faces_"$date".csv  
+         
+       done  
+
+3. For every individual's ratings and faces files, append to the aggregate csv file  
+
+       for k in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*_run1_ratings_data.csv ) ;do  
+       tail -1 "$k" | cut -d "," -f 2-100 >> /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_ratings_"$date".csv  
+       done  
+                
+       for k in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*_run1_faces_data.csv ) ;do  
+       tail -1 "$k" | cut -d "," -f 2-100 >> /data/joy/BBL/studies/conte/subjectData/behavioralRatings/post/run1_faces_"$date".csv  
+       done  
 
 
 ## Pre - Post Scan Ratings:  

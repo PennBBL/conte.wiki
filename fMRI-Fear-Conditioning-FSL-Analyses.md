@@ -214,10 +214,10 @@ FSL Randomise was run using the output from the mini-block models detailed above
 
 2) Run randomise with the following parameters: 
 
-  * threshold-free cluster enhancement  
-  * 5,000 permutations  
-  * the 3 ROI mask made in the previous step   
-  * A merged subject-level cope (the example below shows the mini block CS+u > CS- contrast for all 96 version3 included subjects merged together)   
+  * threshold-free cluster enhancement (-T)  
+  * 5,000 permutations (-n 5000)
+  * the 3 ROI mask made in the previous step (-m [mask path])  
+  * A merged subject-level cope (-i [4D image]) (the example below uses mini block cope11 for all 96 version3 included subjects merged together)    
   * A design matrix which is simply the same as a higher-level feat design matrix.  
 
          /NumWaves	1  

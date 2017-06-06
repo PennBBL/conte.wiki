@@ -37,8 +37,40 @@ The mini block model consists of 12 first-level or subject-level contrasts:
  * cope11  Aversive face without tone (CS+u) > Neutral face (CS-)       
  * cope12  Aversive face without tone (CS+u) with linear time modeling > Neutral face (CS-) with linear time modeling         
 
-The timing is set up so that each of these stimuli is modeled for 6 seconds or the full duration that the face is present. (Note: The aversive tone is still modeled for one second, as are ---catch and flashing---). 
+The timing is set up so that each of these stimuli is modeled for 6 seconds or the full duration that the face is present. The flashing screen is also modeled for 6 seconds. (Note: The aversive tone is still modeled for one second as it is only present for 1 second, and catch trials are modeled for 2 seconds). 
 
+The **linear time modeling** (for stimuli like cope4) is achieved by a symmetrical **time shift in the third column (should word this better by DW)**. For example, this stimulus below is the CS+u without linear modeling (cope2), notice how the third column is all 1's, denoting a constant.    
+
+        40	6	1  
+        52	6	1  
+        152	6	1  
+        178	6	1  
+        196	6	1  
+        212	6	1  
+        220	6	1  
+        284	6	1  
+        354	6	1  
+        372	6	1  
+        396	6	1  
+        472	6	1  
+
+Now here is the same stimulus (CS+u) but with linear time modeling (cope5). Notice how the third column now goes from -5.5 to 5.5 with consistent steps of 1, centering around the stimulus onset in the middle.  
+
+        40	6	-5.5  
+        52	6	-4.5  
+        152	6	-3.5  
+        178	6	-2.5  
+        196	6	-1.5  
+        212	6	-0.5  
+        220	6	0.5  
+        284	6	1.5  
+        354	6	2.5  
+        372	6	3.5  
+        396	6	4.5  
+        472	6	5.5  
+
+**You'll notice on monstrum some stick files and feats with the label "linear_scaled" this is because we realized that the ---------- were unbalanced because one appears 12 times and one appears 24 times, so in an attempt to fix that we .... But this didn't seem to make much of a difference and so we stuck with the original linear modeling. DW wording**  
+ 
 On CFN these first-level models are labeled as:  
 
 xxxxx  
@@ -75,14 +107,14 @@ The linear time model consists of 24 first-level or subject-level contrasts:
  * cope23  Aversive face without tone (CS+u) > Neutral face (CS-)            
  * cope24  Aversive face without tone (CS+u) linear time modeling > Neutral face (CS-) linear time modeling    
 
-The timing is set up so that each of the cue and outcome stimuli are modeled for 1 second. (Note: The catch and flashing--- are still modeled for xxx, and the face stimuli in cope23 and cope24 are also modeled for xxx). 
+The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that (i.e. cope7) is achieved the same way as described for the mini block model above.     
 
 On CFN these first-level models are labeled as:  
 
 xxxxx  
 
-Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_linear_scaled.feat   
-For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear_scaled.feat     
+Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_linear.feat   
+For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear.feat     
 
        
 # Split Half Cue and Outcome:  
@@ -122,7 +154,7 @@ The split half cue and outcome model consists of 32 first-level or subject-level
  * cope31  (Aversive face without tone (CS+u) outcome (fifth second) second half of the task > Aversive face without tone (CS+u) outcome (fifth second) first half of the task) > (Neutral face (CS-) outcome (fifth second) second half of the task > Neutral face (CS-) outcome (fifth second) first half of the task)   
  * cope32  Task Contrast  
 
-The timing is set up so that each of the cue and outcome stimuli are modeled for 1 second. (Note: The catch and flashing--- are still modeled for xxx,. 
+The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response, but the original stimulus (stick) files are now split into first and second halves of the task. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that is achieved the same way as described for the mini block model above.     
 
 On CFN these first-level models are labeled as:  
 

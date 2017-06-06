@@ -6,13 +6,23 @@ To detail the fMRI processing of CONTE using the XCP Engine on CFN. Both structu
 
 The structural pipeline was run to obtain cortical thickness (ANTS), gray matter density (gmd), and volume (jlf) from CONTE structural data.  
 
-The **cohort file** (subject list) given to the engine contains all version3 subjects with structural data (n118). It simply lists the bblid, datexscanid, and path to the MPRAGE nifti for each subject. It lives here: /data/joy/BBL/projects/conteReproc2017/xcpStructural/cohort_file_design3_n118.csv  
+The **cohort file** (subject list) given to the engine contains all version3 subjects with structural data (n118). It simply lists the bblid, datexscanid, and path to the MPRAGE nifti for each subject. It lives here:     
 
-The **templates** used were the PNC templates here /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz  
+        /data/joy/BBL/projects/conteReproc2017/xcpStructural/cohort_file_design3_n118.csv    
 
-The **output** for each subject/timepoint is in the following directory: /data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547 under each bblid/datexscanid directory    
+The **templates** used were the PNC templates here:  
 
-The **design file** used is here: /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn and run using the following command  
+       /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz    
+
+The **output** for is bblid/datexscanid specific directories in the following directory:   
+
+       /data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547       
+
+The **design file** used is here:  
+
+        /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn   
+
+And run using the following command:  
 
          xcpEngine -d /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn -m c -t    
 

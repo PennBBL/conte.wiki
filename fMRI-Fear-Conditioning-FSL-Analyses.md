@@ -40,21 +40,21 @@ The mini block model consists of 12 first-level or subject-level contrasts:
 The stimulus onset (stick) files used are:  
 
   * CS+p  
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block.txt     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block.txt`        
   * CS+u   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt      
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt`        
   * CS-   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt`     
   * CS+p linear   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block_linear.txt    
+   `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block_linear.txt`    
   * CS+u linear   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt   
+   ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt`  
   * CS- linear   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt     
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt`    
   * Catch trials  
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt    
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
   * Flashing screen   
-         /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/flashing_screen.txt     
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/flashing_screen.txt`    
 
 Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_mini_block.txt is CS+u and face2_notone_mini_block.txt is neutral (CS-).  
 

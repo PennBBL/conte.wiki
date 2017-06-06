@@ -188,13 +188,18 @@ ROI's were created in several different ways however the final ROI segmentation 
 
 **vmPFC:**  
 
+The vmPFC ROI was created by searching the term "vmpfc" in neurosynth, selecting the vmpfc result which contains 143 studies, then downloading the resulting map with reverse inference. Once on the server, the ROI image was eroded once, and then dilated once until it appeared to match the anatomical vmPFC (decided by DW) and then binarized.    
+
 The final vmPFC ROI is saved here: 
 
 **AIC:**  
 
+
 The final AIC bilateral ROI is saved here:  
 
 **Amygdala:**     
+
+The bilateral amygdala ROI was created by searching the term "amygdala" in neurosynth, selecting the amygdala result which contains 1,245 studies, then downloading the resulting map with reverse inference. Once on the server, the ROI image was thresholded at 20 and above so it appeared to match the anatomical amygdala (decided by DW) and then binarized.   
 
 The final amygdala bilateral ROI is saved here:  
 

@@ -1,6 +1,6 @@
 # Motivation:  
 
-To detail the fMRI processing of CONTE using the XCP Engine on CFN. Both structural (ANTS, jlf, gmd) and functional (fear conditioning run1) data were processed using the XCP Engine. This wiki does not detail how the XCP Engine works, it merely serves as a log to point to output, cohort files, and design files. For more information on the pipeline please see the ----- wiki.  
+To detail the fMRI processing of CONTE using the XCP Engine on CFN. Both structural (ANTS, jlf, gmd) and functional (fear conditioning run1) data were processed using the XCP Engine. This wiki does not detail how the XCP Engine works, it merely serves as a log to point to output, cohort files, and design files. For more information on the pipeline please see the [XCP Engine Wiki](https://github.com/PennBBL/xcpEngine/wiki).  
 
 # Structural XCP Engine:    
 
@@ -14,9 +14,9 @@ The **output** for each subject/timepoint is in the following directory: /data/j
 
 The **design file** used is here: /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn and run using the following command  
 
-`xcpEngine -d /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn -m c -t`    
+         xcpEngine -d /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn -m c -t    
 
-All further information about the parameters used to run the Structural XCP Engine for CONTE is in the design file above. Again, please see the ### wiki for more information on interpreting the design file.   
+All further information about the parameters used to run the Structural XCP Engine for CONTE is in the design file above. Again, please see the XCP Engine wiki for more information on interpreting the design file.   
 
 # Functional XCP Engine:      
   

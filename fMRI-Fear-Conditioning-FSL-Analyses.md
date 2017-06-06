@@ -204,3 +204,56 @@ The final amygdala bilateral ROI is saved here:
 
 # Randomise:  
 
+FSL Randomise was run using the output from the mini-block models detailed above. These were the models that showed the most robust results for the CONTE study and therefore they were utilized for the final analyses for the fear conditioning run1 Quarmley et. al manuscript. Randomise was run several different ways including voxelwise however detailed below is the 3-ROI-mask method that was utilized for the paper as it showed the most robust results.   
+
+#### Steps:  
+
+1) Make a 3 ROI merged mask of the vmPFC, bilateral amygdala, and bilateral anterior insula neurosynth ROIs detailed above. This was done by running fslmaths -add and merging the three ROI masks together. This mask is saved here:   
+
+``
+
+2) Run randomise with the following parameters: 
+
+  * threshold-free cluster enhancement  
+  * 5,000 permutations  
+  * the 3 ROI mask made in the previous step   
+  * A merged subject-level cope (the example below shows the mini block CS+u > CS- contrast for all 96 version3 included subjects merged together)   
+  * A design matrix which is simply the same as a higher-level feat design matrix.  
+
+         /NumWaves	1  
+         /NumPoints	96  
+         /PPheights		1.000000e+00  
+                    
+         /Matrix  
+              1  
+              1  
+              1  
+              1  
+              1  
+              1  
+              ....96 times   
+    
+  * A contrast matrix which in this example below is two-sided so that you will obtain output in both the positive (CS+u > CS-) and negative (CS+u < CS-) directions   
+
+        /ContrastName1	group mean   
+        /ContrastName2	group mean negative  
+        /NumWaves	1  
+        /NumContrasts	2  
+        /PPheights		1  
+        /RequiredEffect		0.484  
+                  
+        /Matrix  
+        1  
+        -1  
+
+
+The template for randomise is:  
+
+       randomise -i <4D input image> -o <output file-rootname> -d <design.mat> -t <design.con> [options]    
+
+
+An example run from monstrum with the parameters detailed above:  
+
+        randomise -i /import/monstrum/conte_815814/group_results/merged_images/n96_bbr_linear_mini_block_run1_cope11.nii.gz -o /import/monstrum/conte_815814/group_results/randomise/fmri_paper_2017/cope11_3roi_merge_03212017  -d /import/monstrum/conte_815814/group_results/run1/single_group_level_feats/all_subj_single_group_level_feats/single_group_all_subj_linear_mini_block_run1_n96/design.mat -t /import/monstrum/conte_815814/group_results/randomise/design_2tail.con -m /import/monstrum/conte_815814/scripts/functional/roi_merge_masks/3roi_merge_fmri_paper_03312017 -n 5000 -T  
+
+

@@ -15,9 +15,9 @@ The first-level feat model types focused on for run1 fear conditioning were:
   * PPI (for 3 ROIs of interest)  
 
 For group-level (higher-level) feat models we focused on:  
-  * Single Group Average (averaging across all subjects not taking into account diagnostic group)  
-  * Diagnostic Group Difference (Looking at various combinations of all three groups)  
-  * Symptom Correlations (both controlling for diagnostic group and not controlling for diagnostic group)  
+  * **Single Group Average** (averaging across all subjects not taking into account diagnostic group)  
+  * **Diagnostic Group Difference** (various combinations of the three diagnostic groups)  
+  * **Symptom Correlations** (both controlling for diagnostic group and not controlling for diagnostic group)  
 
 Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wiki"](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise/UserGuide))  
 

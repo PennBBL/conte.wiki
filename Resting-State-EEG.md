@@ -10,6 +10,7 @@ All files are located on Odin:
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_closed
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_open
 
+The files are labeled O1_bblid.bdf, O2_bblid.bdf, C1_bblid.bdf, and C2_bblid.bdf
 
 When working with a data set (either the eyes open or eyes closed), all of the raw, processed, and history files live in a workspace. The below listed are the workspaces that are processed: 
 
@@ -25,7 +26,8 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
 
 # Processing steps
 
- * First the first and second minutes of recordings were merged together. 
+ * Before any processing occurs, the first and second minutes of recordings were merged together for each condition (O1 and O2 for eyes open and C1 and C2 for eyes closed). 
  * Data was then visually inspected for excessive artifact and high frequency oscillations that are above normal wavelengths 
  * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
  * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 
+ ** This 

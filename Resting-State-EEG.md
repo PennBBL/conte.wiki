@@ -30,4 +30,4 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
  * Data was then visually inspected for excessive artifact and high frequency oscillations that are above normal wavelengths 
  * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
  * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 
- ** This 
+ * * This 

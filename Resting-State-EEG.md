@@ -1,6 +1,6 @@
 # Motivation: 
 
-To detail processing of resting state EEG data that is collected from Conte. Resting state data was only collected for Version 3 of Conte and was collected in both an eyes open and eyes closed condition. 
+To detail processing of resting state EEG data that is collected from Conte. Resting state data was only collected for Version 3 of Conte and was collected in both an eyes open and eyes closed condition. Data collection occurred in the following order: 1 minute of eyes open, 1 minute of eyes closed, 1 minute eyes open, 1 minute eyes closed. 
 
 # File locations: 
 
@@ -11,11 +11,21 @@ All files are located on Odin:
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_open
 
 
-Within these folders live raw files and history files. 
-# Working in Brain Vision Analyzer
+When working with a data set (either the eyes open or eyes closed), all of the raw, processed, and history files live in a workspace. The below listed are the workspaces that are processed: 
 
-All data was processed and extracted using Brain Vision Analyzer. Brain Vision Analyzer only works on Windows machines, so it will have to be installed via Parallels Desktop if you are using a Mac. When working with a data set (either the eyes open or eyes closed), all of the raw, processed, and history files live in a workspace. The below listed are the workspaces that are processed: 
 
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_closed/Resting_Closed.wksp2
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_open/resting_open.wksp2
 
+Within these folders live raw files and history files. History files are the edited versions, deleting these will delete the work you have done and when reloading the workspace, blank history files will be created.  
+
+# Working in Brain Vision Analyzer
+
+All data was processed and extracted using Brain Vision Analyzer. Brain Vision Analyzer only works on Windows machines, so it will have to be installed via Parallels Desktop if you are using a Mac. 
+
+# Processing steps
+
+ * First the first and second minutes of recordings were merged together. 
+ * Data was then visually inspected for excessive artifact and high frequency oscillations that are above normal wavelengths 
+ * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
+ * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 

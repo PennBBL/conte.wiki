@@ -5,4 +5,6 @@ To detail processing of resting state EEG data that is collected from Conte. Res
 # File locations: 
 
 All files are located on Odin: 
+
+
     /Electrophysiology/CONTE_DATA/

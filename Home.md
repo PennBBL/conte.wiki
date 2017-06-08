@@ -4,7 +4,7 @@ If you're interested in learning all about CONTE fMRI I would read the wikis in 
 
 1) [Fear Conditioning Paradigm](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Paradigm) to learn about the task  
 
-2) [FSL Model Overview](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Model-Overview) to learn an overview of what analysis models were run on CONTE and what they mean  
+2) [Model Overview](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Model-Overview) to learn an overview of what analysis models were run on CONTE and what they mean  
 
 3) [FSL Analysis Pipeline](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Analysis-Pipeline) to then learn how to run those models described in wiki #2 in FSL Feat   
 

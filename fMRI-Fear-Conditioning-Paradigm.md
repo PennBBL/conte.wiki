@@ -260,27 +260,10 @@ Motion was extracted by running FSL feat and examining the "prefiltered_func_dat
 
 The participant's alertness during the task was also considered by reading any notes by the scan acquisition team in Oracle regarding if the participant fell asleep or not. Only one participant (CR group) was excluded based on falling asleep.    
 
-## Catch Trials:  
-
-
-
-
-# Previous Designs (version1 and version2):    
+# Differences between Versions:    
 
 There are several differences between version1, version2, and version3 of the fear conditioning task. Note: differences in ratings and other aspects of the study are recorded in their respective wikis.   
 
-## Version1:  
+## Version1 to Version2:  
 
-* There was a tone that accompanied the neutral stimulus, it was a tug boat noise.  
-* 
-
-
-# Known Version3 Errors:    
-
-As per Jeff Valdez: for early “V3” subjects (who confusingly may have version names like v5) there was sometimes a wrong log file, e.g., the face in the log file was wrong and these however, for v6 there was a bug in the counterbalancing mechanism.  this mechanism worked by saving out a file with the subject’s order (0,1,2, or 3) and the subject id, and it was meant to advance around the cycle Petra's redcap records these v5 v6 versions but not sure if it is noted what differentiates them.  
-
-
-
-
-
-
+## Version2 to Version3:     

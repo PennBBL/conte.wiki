@@ -457,10 +457,6 @@ Question 3: "How sleepy were you during the scan session?"
        done  
 
 
-# Pre - Post Scan Ratings Processing:  
-
-
-
 # Catch Trials Processing:  
 
 **Wrapper script:** /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/get_catch_trial_data.sh   

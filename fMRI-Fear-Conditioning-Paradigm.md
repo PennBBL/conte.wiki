@@ -260,10 +260,43 @@ Motion was extracted by running FSL feat and examining the "prefiltered_func_dat
 
 The participant's alertness during the task was also considered by reading any notes by the scan acquisition team in Oracle regarding if the participant fell asleep or not. Only one participant (CR group) was excluded based on falling asleep.    
 
-# Differences between Versions:    
+# Major Differences between Versions:    
 
-There are several differences between version1, version2, and version3 of the fear conditioning task. Note: differences in ratings and other aspects of the study are recorded in their respective wikis.   
+There are several differences between version1, version2, and version3 of the fear conditioning task. Detailed below are the major differences in the fear conditioning task between versions. There are more minor timing differences as well, but you should examine the logfiles themselves or presentation code if you would like to learn more about the exact stimulus timing differences. Note: differences in ratings and other aspects of the study are recorded in their respective wikis.   
+
+* Version 1 ran from 12/20/2012 to 03/16/2013 and scanids 7563 to 7831; 22 fMRI subjects were collected    
+* Version 2 ran from 6/20/2013 to 03/10/2014 and scanids 8150 to 8779; 41 fMRI subjects were collected    
+* Version 3 ran from 7/12/2014 to the end of the study (May 2017) and scanid 8964 to 10564; 120 fMRI subjects were collected      
 
 ## Version1 to Version2:  
 
+* Version 1 had a maintenance run, so that there were three fear conditioning tasks: conditioning (run1 V3R1), maintenance (run2 V3R2), and reversal (run3 V3R3). The maintenance run was identical to the conditioning run, and served as a conditioning reinforcement. For version 2, the maintenance run was removed so that there were only conditioning (run1 V3R1) and reversal (run2 reversal V3R2) runs. This was done because many subjects were too sleepy and we wanted to shorten the scan time to 1 hour.  
+
+* Subjective post scan ratings of the stimuli (tone, scream, and sleepiness) were also recorded in version 2 but not version 1.  
+
+* The tone was also likely tweaked (increased pitch, lowered amplitude), so that the neutral tone was potentially less unpleasant. The scream was changed from a white-noise + scream to a mix of male and female screams or "double scream". (Although it's possible this change was done from pilot to version1 and not from version1 to version2).    
+
+
 ## Version2 to Version3:     
+
+* The tone paired with the neutral stimuli in version 2 was removed in version 3. In version 3 therefore, no sound is paired with the aversive stimulus. This was done because participants were reporting the neutral tone approximately as unpleasant or loud as the aversive stimulus and therefore there was concern that the fear conditioning would not occur appropriately because both conditions were aversive.  
+
+* The task was simplified from utilizing 4 face stimuli (actor faces 1023, 1057, 1077, and 1086) two aversive and two neutral to only 2 face stimuli (actor faces 1077 and 1086) one aversive and one neutral.  
+
+* The acquisition volume was reduced from 205 volumes in version 2 to 176 volumes in version 3.  
+* The task had 96 trials in version 2 and 48 trials in verion 3 (half of previously because there were half the number of faces presented).  
+
+* More advanced MRI earphones were purchased to both to maintain high-fidelity sound quality/volume transmission and to suppress the noise from the scanner.   
+
+* The duration between the face CS onset and scream US onset was increased from 1 second to 5 seconds, to separate the face onset and scream more and also to make the task more similar to the EEG task. This also caused the trial duration itself to increase from 2 seconds to 6 seconds in length. In versions 1 and 2 the face was on for 2 seconds total, for 1 second alone then co-terminating with the tone for 1 second.    
+
+* It is also probable that counterbalancing of face stimulus order and actor assignment was done, yielding 4 task versions (pairings 0,1,2,3) with 2 aversive/neutral sequences, in a 2x2 with the 2 faces.  
+
+* Catch trials were reduced from 10 to 8.  
+
+
+## Pilot study:  
+
+Note there was also a CONTE pilot study. The CONTE grant was submitted Sep 2011. The grant reports pilot data from 8 healthy controls. The pilot study included a conditioning phase (v1vr1), maintenance (basically identical to conditioning, maybe a different specific trial sequence) (v1vr2), and a reversal phase (v1vr2_reversal). Per DW memory there were both face and object neutral CSs in pilots, the object CSs were dropped from plan after initial analyses did not show amygdala average-task-activation during object condition, and grant proposal only describes face CS. Pilot data on monstrum is in /import/monstrum/conte2_pilot/subjects and the subdirectory patients, and includes 9 presumably healthy controls and 5 patients, Scanids span 05055 through 05364.   
+
+ 

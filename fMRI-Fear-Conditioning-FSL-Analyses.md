@@ -128,6 +128,43 @@ The linear time model consists of 24 first-level or subject-level contrasts:
  * cope23  Aversive face without tone (CS+u) > Neutral face (CS-)            
  * cope24  Aversive face without tone (CS+u) linear time modeling > Neutral face (CS-) linear time modeling    
 
+The stimulus onset (stick) files used are:  
+
+  * CS+p cue    
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1.txt`        
+  * CS+p outcome    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec5.txt`             
+  * CS+u cue    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1.txt`          
+  * CS+u outcome   
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5.txt`           
+  * CS- cue  
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1.txt`      
+  * CS- outcome    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5.txt`          
+  * CS+p cue linear      
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_linear.txt`       
+  * CS+p outcome linear   
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec5_linear.txt`                   
+  * CS+u cue linear      
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_linear.txt`           
+  * CS+u outcome linear         
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_linear.txt`        
+  * CS- cue linear       
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_linear.txt`           
+  * CS- outcome linear     
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_linear.txt`                     
+  * Catch trials  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
+  * Flashing screen   
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/flashing_screen.txt`    
+  * Any Stimulus cue    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/anyface_firstsec.txt`  
+  * Any Stimulus outcome  
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/anyface_lastsec.txt`  
+
+Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_linear.txt is CS+u and face2_notone_linear.txt is neutral (CS-).  
+
 The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that (i.e. cope7) is achieved the same way as described for the mini block model above.     
 
 On CFN these first-level models are labeled as:  
@@ -175,6 +212,37 @@ The split half cue and outcome model consists of 32 first-level or subject-level
  * cope31  (Aversive face without tone (CS+u) outcome (fifth second) second half of the task > Aversive face without tone (CS+u) outcome (fifth second) first half of the task) > (Neutral face (CS-) outcome (fifth second) second half of the task > Neutral face (CS-) outcome (fifth second) first half of the task)   
  * cope32  Task Contrast  
 
+The stimulus onset (stick) files used are:  
+
+  * CS+p cue first half     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_first_half.txt`         
+  * Aversive scream first half     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/aversive_tone_first_half.txt`         
+  * CS+u cue first half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_first_half.txt`    
+  * CS+u outcome first half            
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_first_half.txt`   
+  * CS- cue first half       
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_first_half.txt`   
+  * CS- outcome first half       
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_first_half.txt`   
+  * CS+p cue second half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_second_half.txt`  
+  * Aversive scream second half     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/aversive_tone_second_half.txt`         
+  * CS+u cue second half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_second_half.txt`    
+  * CS+u outcome second half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_second_half.txt` 
+  * CS- cue second half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_second_half.txt` 
+  * CS- outcome second half   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_second_half.txt` 
+  * Catch trials  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
+
+Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_linear.txt is CS+u and face2_notone_linear.txt is neutral (CS-).  
+
 The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response, but the original stimulus (stick) files are now split into first and second halves of the task. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that is achieved the same way as described for the mini block model above.     
 
 On CFN these first-level models are labeled as:  
@@ -201,6 +269,42 @@ The first-level models were run as group level models examining diagnostic group
 
 # Clinical Symptom Higher-Level Modeling:  
 
+The first-level models were also run as group level models examining correlation of the task with clinical symptoms (CAINS, SIPS positive symptoms, and STAI anxiety) both with and without group regressed out. These higher-level feats have the following contrasts for each first-level cope (i.e. 3 group mean for CS+u, 3 group mean for CS-, etc.)  
+
+ * cope1  group mean  
+ * cope2  clinical symptom correlation (CAINS/STAI/SIPS depending on the model run)  
+
+The design matrix set up determines if diagnostic group is controlled for or not. If group is controlled for, the clinical symptom is demeaned within group. Otherwise, the symptom is demeaned across the whole sample.  
+
+For example, here is an excerpt from a group controlled design matrix where the first 3 columns describe group (NC, CR, SZ) then the next three columns are the CAINS score demeaned within group:    
+
+          /NumWaves	6  
+          /NumPoints	96  
+          /PPheights		1.000000e+00	1.000000e+00  
+                      
+          /Matrix  
+              1.0000         0         0   -4.0882         0         0  
+              1.0000         0         0   -5.0882         0         0  
+                   0         0    1.0000         0         0   -2.4737  
+                   0    1.0000         0         0   -2.9714         0  
+              1.0000         0         0   -4.0882         0         0   
+                   0         0    1.0000         0         0    6.5263  
+
+
+Compare this to a model where group is not controlled for, notice the group columns (first 3 group columns) are the same but the CAINS column is a single column demeaned across the whole sample:  
+
+          /NumWaves	4  
+          /NumPoints	96  
+          /PPheights		1.000000e+00	1.000000e+00	1.000000e+00 1  
+              
+          /Matrix
+              1.0000         0         0   -8.9828  
+              1.0000         0         0   -9.9828  
+                   0         0    1.0000    6.0172  
+                   0    1.0000         0   -1.9828  
+              1.0000         0         0   -8.9828  
+
+    
 # ROI Selection:  
 
 The three main ROI's used for analyses were the ventromedial prefrontal cortex (vmPFC), bilateral anterior insular cortex (AIC), and bilateral amygdala. ROI's were chosen on an _a priori_ basis from the CONTE grant as well as based on prior fear conditioning literature (see ["Fullana et al. 2016"](https://www.ncbi.nlm.nih.gov/pubmed/26122585) for more details).  

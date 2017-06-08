@@ -40,21 +40,21 @@ The mini block model consists of 12 first-level or subject-level contrasts:
 The stimulus onset (stick) files used are:  
 
   * CS+p  
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block.txt`        
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_mini_block.txt`        
   * CS+u   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt`        
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_mini_block.txt`        
   * CS-   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block.txt`     
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_mini_block.txt`     
   * CS+p linear   
-   `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_mini_block_linear.txt`    
+   `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_mini_block_linear.txt`    
   * CS+u linear   
-   ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt`  
+   ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_mini_block_linear.txt`  
   * CS- linear   
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_mini_block_linear.txt`    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_mini_block_linear.txt`    
   * Catch trials  
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/catch.txt`  
   * Flashing screen   
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/flashing_screen.txt`    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/flashing_screen.txt`    
 
 Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_mini_block.txt is CS+u and face2_notone_mini_block.txt is neutral (CS-).  
 
@@ -131,37 +131,37 @@ The linear time model consists of 24 first-level or subject-level contrasts:
 The stimulus onset (stick) files used are:  
 
   * CS+p cue    
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1.txt`        
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec1.txt`        
   * CS+p outcome    
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec5.txt`             
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec5.txt`             
   * CS+u cue    
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1.txt`          
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1.txt`          
   * CS+u outcome   
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5.txt`           
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5.txt`           
   * CS- cue  
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1.txt`      
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1.txt`      
   * CS- outcome    
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5.txt`          
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5.txt`          
   * CS+p cue linear      
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_linear.txt`       
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec1_linear.txt`       
   * CS+p outcome linear   
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec5_linear.txt`                   
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec5_linear.txt`                   
   * CS+u cue linear      
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_linear.txt`           
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_linear.txt`           
   * CS+u outcome linear         
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_linear.txt`        
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_linear.txt`        
   * CS- cue linear       
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_linear.txt`           
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_linear.txt`           
   * CS- outcome linear     
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_linear.txt`                     
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_linear.txt`                     
   * Catch trials  
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/catch.txt`  
   * Flashing screen   
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/flashing_screen.txt`    
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/flashing_screen.txt`    
   * Any Stimulus cue    
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/anyface_firstsec.txt`  
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/anyface_firstsec.txt`  
   * Any Stimulus outcome  
-    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/anyface_lastsec.txt`  
+    ` /data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/anyface_lastsec.txt`  
 
 Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_linear.txt is CS+u and face2_notone_linear.txt is neutral (CS-).  
 
@@ -215,31 +215,31 @@ The split half cue and outcome model consists of 32 first-level or subject-level
 The stimulus onset (stick) files used are:  
 
   * CS+p cue first half     
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_first_half.txt`         
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec1_first_half.txt`         
   * Aversive scream first half     
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/aversive_tone_first_half.txt`         
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/aversive_tone_first_half.txt`         
   * CS+u cue first half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_first_half.txt`    
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_first_half.txt`    
   * CS+u outcome first half            
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_first_half.txt`   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_first_half.txt`   
   * CS- cue first half       
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_first_half.txt`   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_first_half.txt`   
   * CS- outcome first half       
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_first_half.txt`   
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_first_half.txt`   
   * CS+p cue second half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_aversive_sec1_second_half.txt`  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_aversive_sec1_second_half.txt`  
   * Aversive scream second half     
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/aversive_tone_second_half.txt`         
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/aversive_tone_second_half.txt`         
   * CS+u cue second half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_second_half.txt`    
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_second_half.txt`    
   * CS+u outcome second half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_second_half.txt` 
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_second_half.txt` 
   * CS- cue second half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec1_second_half.txt` 
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec1_second_half.txt` 
   * CS- outcome second half   
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/face[1/2]_notone_sec5_second_half.txt` 
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/face[1/2]_notone_sec5_second_half.txt` 
   * Catch trials  
-    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/catch.txt`  
+    `/data/joy/BBL/studies/conte/fmriDesignFiles/order[0_2/1_3]/run1/stick_files/catch.txt`  
 
 Note that there is a different directory for each fMRI fear conditioning order (0_2 and 1_3) and this will determine which face is aversive or neutral (face1 or face2). The easy way to tell is that if for example there is a face1_aversive_mini_block.txt file, then that means that face1_notone_linear.txt is CS+u and face2_notone_linear.txt is neutral (CS-).  
 

@@ -2,11 +2,9 @@
 
 To detail the model development for analysis of the fMRI Fear Conditioning paradigm (version3/design3 only). Analyses were run on run1 only by MQ but scripts will be analogous for run2 reversal if someone were to set them up. The fMRI fear conditioning paradigm is detailed in the wiki ["fMRI Fear Conditioning Paradigm"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Paradigm) and the scripts to process these models and achieve the output are detailed in the wiki ["fMRI Fear Conditioning FSl Analysis Pipeline"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Analysis-Pipeline).          
 
-# FSL Model Overview:    
+# fMRI Model Overview:    
 
-Various FSL feat models were run with the main contrast of interest being activation to aversive face when scream is absent relative to neutral face (CS+u > CS-) or the inverse (CS- > CS+u), as is consistent with most fear conditioning literature.   
-
-For more information on FSL feat see ["FSL Feat wiki"](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/UserGuide)    
+Various fMRI models were run with the main contrast of interest being activation to aversive face when scream is absent relative to neutral face (CS+u > CS-) or the inverse (CS- > CS+u), as is consistent with most fear conditioning literature.   
 
 The first-level feat model types focused on for run1 fear conditioning were:   
   * Mini Block    
@@ -18,8 +16,6 @@ For group-level (higher-level) feat models we focused on:
   * Single Group Average (averaging across all subjects not taking into account diagnostic group)  
   * Diagnostic Group Difference (various combinations of the three diagnostic groups)  
   * Symptom Correlations (both controlling for diagnostic group and not controlling for diagnostic group)  
-
-Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wiki"](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Randomise/UserGuide))  
 
 # Mini Block:  
 
@@ -353,60 +349,3 @@ I won't go into too much detail here about this model but essentially it takes t
 ![](https://github.com/PennBBL/conte/blob/master/ppi_ev.jpg)
 
 Check out the design.fsf in the example directory above for more detail on how the model was set up.   
-
-
-# Randomise:  
-
-FSL Randomise was run using the output from the mini-block models detailed above. These were the models that showed the most robust results for the CONTE study and therefore they were utilized for the final analyses for the fear conditioning run1 Quarmley et. al manuscript. Randomise was run several different ways including voxelwise however detailed below is the 3-ROI-mask method that was utilized for the paper as it showed the most robust results.   
-
-#### Steps:  
-
-1) Make a 3 ROI merged mask of the vmPFC, bilateral amygdala, and bilateral anterior insula neurosynth ROIs detailed above. This was done by running fslmaths -add and merging the three ROI masks together. This mask is saved here:   
-
-``
-
-2) Run randomise with the following parameters: 
-
-  * threshold-free cluster enhancement (-T)  
-  * 5,000 permutations (-n 5000)
-  * the 3 ROI mask made in the previous step (-m [mask path])  
-  * A merged subject-level cope (-i [4D image]) (the example below uses mini block cope11 for all 96 version3 included subjects merged together)    
-  * A design matrix which is simply the same as a higher-level feat design matrix.  
-
-         /NumWaves	1  
-         /NumPoints	96  
-         /PPheights		1.000000e+00  
-                    
-         /Matrix  
-              1  
-              1  
-              1  
-              1  
-              1  
-              1  
-              ....96 times   
-    
-  * A contrast matrix which in this example below is two-sided so that you will obtain output in both the positive (CS+u > CS-) and negative (CS+u < CS-) directions   
-
-        /ContrastName1	group mean   
-        /ContrastName2	group mean negative  
-        /NumWaves	1  
-        /NumContrasts	2  
-        /PPheights		1  
-        /RequiredEffect		0.484  
-                  
-        /Matrix  
-        1  
-        -1  
-
-
-The template for randomise is:  
-
-       randomise -i <4D input image> -o <output file-rootname> -d <design.mat> -t <design.con> [options]    
-
-
-An example run from monstrum with the parameters detailed above:  
-
-        randomise -i /import/monstrum/conte_815814/group_results/merged_images/n96_bbr_linear_mini_block_run1_cope11.nii.gz -o /import/monstrum/conte_815814/group_results/randomise/fmri_paper_2017/cope11_3roi_merge_03212017  -d /import/monstrum/conte_815814/group_results/run1/single_group_level_feats/all_subj_single_group_level_feats/single_group_all_subj_linear_mini_block_run1_n96/design.mat -t /import/monstrum/conte_815814/group_results/randomise/design_2tail.con -m /import/monstrum/conte_815814/scripts/functional/roi_merge_masks/3roi_merge_fmri_paper_03312017 -n 5000 -T  
-
-

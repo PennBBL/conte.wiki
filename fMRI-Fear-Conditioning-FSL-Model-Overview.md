@@ -1,6 +1,6 @@
 # Motivation:    
 
-To detail the analysis and model development for analysis of the fMRI Fear Conditioning paradigm (version3/design3 only). Analyses were run on run1 only by MQ but scripts will be analogous for run2 reversal if someone were to set them up. The fMRI fear conditioning paradigm is detailed in the wiki ["fMRI Fear Conditioning Paradigm"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Paradigm).          
+To detail the model development for analysis of the fMRI Fear Conditioning paradigm (version3/design3 only). Analyses were run on run1 only by MQ but scripts will be analogous for run2 reversal if someone were to set them up. The fMRI fear conditioning paradigm is detailed in the wiki ["fMRI Fear Conditioning Paradigm"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-Paradigm) and the scripts to process these models and achieve the output are detailed in the wiki ["fMRI Fear Conditioning FSl Analysis Pipeline"](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Analysis-Pipeline).          
 
 # FSL Model Overview:    
 
@@ -92,7 +92,7 @@ Now here is the same stimulus (CS+u) but with linear time modeling (cope5). Noti
 
 **You'll notice on monstrum some stick files and feats with the label "linear_scaled" this is because we realized that the ---------- were unbalanced because one appears 12 times and one appears 24 times, so in an attempt to fix that we .... But this didn't seem to make much of a difference and so we stuck with the original linear modeling. DW wording**  
  
-On CFN these first-level models are labeled as:  
+On CFN these first-level model outputs are labeled as:  
 
 xxxxx  
 
@@ -167,7 +167,7 @@ Note that there is a different directory for each fMRI fear conditioning order (
 
 The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that (i.e. cope7) is achieved the same way as described for the mini block model above.     
 
-On CFN these first-level models are labeled as:  
+On CFN these first-level model outputs are labeled as:  
 
 xxxxx  
 
@@ -245,13 +245,21 @@ Note that there is a different directory for each fMRI fear conditioning order (
 
 The timing is set up so that each of these stimuli is modeled for half a second to mimic an instantaneous stimulus response, but the original stimulus (stick) files are now split into first and second halves of the task. The flashing screen is modeled for 6 seconds, the catch trials are modeled for 2 seconds. The aversive tone is still modeled for one second. Note: the linear modeling for those stimuli modeled like that is achieved the same way as described for the mini block model above.     
 
-On CFN these first-level models are labeled as:  
+On CFN these first-level model outputs are labeled as:  
 
 xxxxx  
 
 Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_split_half_sec1_sec5_NEW_MODEL.feat     
 For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_split_half_sec1_sec5_NEW_MODEL.feat      
 
+# FIR Models:  
+
+Finite-impulse-response (FIR) models were run to examine in greater detail the timing signature of the brain during the task (particularly the three ROIs of interest). Please see the [FSL Feat wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/UserGuide) for more information about FIR model setup in feat. These analyses were not run on CFN (due to time the fact that they were more exploratory and not used for more final analyses).  
+
+However, on monstrum, there were several varying FIR models run- all with phase shift of 0, and with 4, 5, or 6 timepoints. The 5 timepoint model was ultimately deemed to be the best fit for the data. On monstrum the subject-level output has the naming convention of: [scanid]_[run1 nifti name]_fir_phase0_5tpt.feat       
+For example: /import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_fir_phase0_5tpt.feat  
+
+I won't go into too much detail here about this model but essentially it chunks the timeseries into 5 timepoints by setting the Convolution of each EV (stick file in first-level feat) to "FIR basis functions" then the phase to 0, the number to 5, and the window to 15. Check out the design.fsf in the example directory above for more detail on how the model was set up. These models were run using the pipeline described in the [FSL Analysis Pipeline wiki](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Analysis-Pipeline) but on monstrum (script: /import/monstrum/conte_815814/scripts/functional/design3_run_feat.sh)     
 
 # Diagnostic Group Difference Higher-Level Contrasts:  
 
@@ -330,6 +338,16 @@ The final amygdala bilateral ROI is saved here:
 
 # PPI:    
 
+Psychophysiological interaction (PPI) models were run to examine in greater detail the connectivity of the three regions detailed above with the rest of the brain. Please see the [FSL PPI wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/PPI) for more information about PPI model setup in feat. These analyses were not run on CFN (due to time the fact that they were more exploratory and not used for more final analyses).  
+
+However, on monstrum, there were several PPI models run- all with varying ROI parcellations of the amygdala, anterior insula, or vmPFC. On monstrum the subject-level outputs have the naming convention of: [scanid]_[run1 nifti name]_bbr_[roi]_mq.feat         
+For example: /import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_bbr_vmpfc_neurosynth_20170517_ppi_mini_block.feat    
+
+I won't go into too much detail here about this model but essentially it takes the ROI timeseries for a subject (created by the script /import/monstrum/conte_815814/scripts/functional/PPI_model/extract_roits_mq.sh) and runs a feat (using the script /import/monstrum/conte_815814/scripts/functional/PPI_model/PPI_model_mq.sh) with the EVs as per usual (i.e. CS+u, CS+p, CS-) and interactions of the timeseries with these EV's with the parameters pictured below (in this example we are examining the interaction between CS+p and vmPFC timeseries- note EV's 1 and 4 are CS+p and vmPFC timeseries). 
+
+![](https://github.com/PennBBL/conte/blob/master/ppi_ev.jpg)
+
+Check out the design.fsf in the example directory above for more detail on how the model was set up.   
 
 
 # Randomise:  

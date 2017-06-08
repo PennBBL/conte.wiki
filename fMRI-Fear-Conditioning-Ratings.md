@@ -457,7 +457,240 @@ Question 3: "How sleepy were you during the scan session?"
        done  
 
 
-## Pre - Post Scan Ratings:  
+# Pre - Post Scan Ratings Processing:  
+
+
+
+# Catch Trials Processing:  
+
+**Wrapper script:** /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/get_catch_trial_data.sh   
+   * calls: /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/parse_logfile_catch_trial_run1.R    
+   * calls: /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/parse_logfile_catch_trial_run2.R   
+
+**Requires:**  
+
+ * Subject list in the form of a text file (list of bblid/datexscanid)  
+   Example: bblid/datexscanid  
+ * Post scan ratings downloaded from xnat and saved in subject's ratings directory  
+        /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*$scanid-fearConditioning_run1_wheel*.log    
+        /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/ratings/post/*$scanid-fearConditioning_rev_wheel*.log  
+
+**Output:**  
+
+* Subject-specific catch trial summaries    
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run1_summary_response_trial_data.csv    
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run2_summary_response_trial_data.csv  
+* Subject-specific responses to stimuli    
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run1_summary_response_trial_data.csv      
+   * /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run2_summary_response_trial_data.csv   
+* Aggregate subject catch trial summaries    
+   * /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_summary_response_trial_data_"$date".csv  
+   * /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_summary_response_trial_data_"$date".csv  
+* Aggregate subject responses to stimuli  
+   * /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_response_type_table_data_"$date".csv  
+   * /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_response_type_table_data_"$date".csv  
+
+### Set variables and pass to logfile script    
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/get_catch_trial_data.sh    
+
+1. Create a variable for the date  
+
+        date=`date +%Y-%m-%d`  
+
+2. Loop through the subjects in the subject list and create variables for their ID's, then print the subject being processed to the screen  
+
+        #loop through each conte subject and  
+        for i in `cat /data/joy/BBL/studies/conte/subjectData/design3FullSubjectList.txt`  
+        do  
+                  
+        #create a variable for bblid and scanid and output scanid to the screen  
+        bblid=`echo $i | cut -d "/" -f 1`  
+        datexscanid=`echo $i | cut -d "/" -f 2`  
+        scanid=`echo $datexscanid | cut -d "x" -f 2`  
+                  
+        echo "Processing subject......." $scanid   
+
+3. create variables for the subjects post scan task ratings files downloaded from xnat  
+
+        logfile_run1=`ls -ltr -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/ratings/post/*$scanid-fearConditioning_run1_wheel*.log | tail -1 | rev | cut -d " " -f1 | rev`   
+        logfile_run2=`ls -ltr -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/ratings/post/*$scanid-fearConditioning_rev_wheel*.log | tail -1 | rev | cut -d " " -f1 | rev`   
+
+
+4. Check if the catch trial directory exists for that subject, and if it doesn't create it  
+
+        if [ ! `ls -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/behavioralQa/catchTrials` ]; then  
+        mkdir /data/joy/BBL/studies/conte/rawData/$bblid/$datexscanid/associated_files/behavioralQa  
+        mkdir /data/joy/BBL/studies/conte/rawData/$bblid/$datexscanid/associated_files/behavioralQa/catchTrials  
+        fi  
+
+5. Create a variable for the catch trial output directory for that subject   
+
+        path=`ls -d /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/associated_files/behavioralQa/catchTrials`  
+
+6. Run the R script and pass it the scanid, path to output directory, and post scan task rating files    
+
+        /share/apps/R/R-3.1.1/bin/R --file=/data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/parse_logfile_catch_trial_run1.R --slave --args "$logfile_run1" "$scanid" "$path"  
+        /share/apps/R/R-3.1.1/bin/R --file=/data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/parse_logfile_catch_trial_run2.R --slave --args "$logfile_run2" "$scanid" "$path"  
+
+### Parse Post Ratings logfile  (only detailing run1 because it is the same for run2)  
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/parse_logfile_catch_trial_run1.R      
+
+1. Read in post ratings log file, scanid, and path passed by wrapper script    
+
+        args<- commandArgs(TRUE)  
+        data1<- read.table(args[1],fill=T)  
+        scanid<- as.character(args[2])  
+        path<- as.character(args[3])  
+
+2. Convert Logfiles to easily readable csv format for later manipulation  
+
+        #rename columns  
+        colnames(data1)<- c("Subject","Trial","Event_Type","Code","Time","TTime")  
+        #create a column called Trial which gets the rows in order (so can re-order data later)  
+        data1$Trial<- as.numeric(1:nrow(data1))  
+        #subset to only necessary columns  
+        data1<- data1[,1:6]  
+
+3. Create variables for the pairing by finding which face is presented first (with "tone" listed after it (aversive) or "notone" (neutral) and then read in the correct stick files  
+
+        ####create variables for the pairing   
+        what_face<-  grep("what_face",data1$Code)  
+        pairing<- as.data.frame(data1[what_face,])  
+        pairing$Code<- as.character(pairing$Code)  
+             
+        #set appropriate variables for onset times of different stimuli depending on which order the subject had
+        if(unlist(strsplit(pairing[1,4],split="_"))[4]=="tone"){  
+          catch<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/catch.txt",fill=T)  
+          tone<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/aversive_tone.txt",fill=T)  
+          face_av<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/face1_aversive.txt",fill=T)  
+          face_notone<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/face1_notone.txt",fill=T)  
+          face_neu<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/face2_notone.txt",fill=T)  
+        } else if(unlist(strsplit(pairing[1,4],split="_"))[4]=="notone"){  
+          catch<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/catch.txt",fill=T)   
+          tone<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/aversive_tone.txt",fill=T)  
+          face_neu<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/face1_notone.txt",fill=T)  
+          face_av<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/face2_aversive.txt",fill=T)  
+          face_notone<- read.table("/data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/face2_notone.txt",fill=T)  
+        } else {  
+          Print("ERROR NEITHER ORDER 0 2 NOR ORDER 1 3")  
+        }  
+
+4. Subset and Reshape data  
+
+        #find Response rows  
+        r<- grep("Response",data1$Event_Type)  
+        #create file with only response data  
+        response<- as.data.frame(data1[r,])  
+        #reorder data files by Trial  
+        response<- response[order(response$Trial),]  
+          
+        #create a timepoint column that gets "run1"  
+        response$Timepoint<- "run1"  
+           
+        #find start time from data 1 (we delete first six volumes so start time should be at pulse count 7)  
+        start_time<- grep("pulseCount_7",data1$Code,fixed=TRUE)  
+        start_time<- data1[start_time[1],]   
+            
+        #create a column called delta time which gets the time minus the start time so can get onset time and translate delta 10th miliseconds  
+        #to delta seconds  
+        response$Time<- as.numeric(as.character(response$Time))  
+        start_time$Time<- as.numeric(as.character(start_time$Time))  
+        response$delta_time<- response$Time-start_time$Time  
+        response$onset<- response$delta_time/10000  
+
+5. Create trial data frame so can match responses to the trials  
+
+         trials<- rbind(catch,tone,face_av,face_notone,face_neu)  
+         trials$type<- c(rep("catch",8),rep("tone",12),rep("face_aversive",12),rep("face_notone",12),rep("face_neu",24))  
+         trials<- trials[,c(1,4)]  
+         colnames(trials)[1]<- "onset"  
+            
+         cross<- data1[ grep("cross",data1$Code,fixed=TRUE),]  
+         cross<- cross[grep("green_cross",cross$Code,invert=TRUE),c(5,4)]  
+         colnames(cross)[1:2]<- c("onset","type")  
+         cross$onset<- as.numeric(as.character(cross$onset))  
+         cross$onset<- cross$onset-start_time$Time  
+         cross$onset<- cross$onset/10000  
+           
+         trials<- rbind(trials,cross)  
+         trials<- trials[order(trials$onset),]  
+
+6. Looks at the response trial time and if there is a trial at that time (or within 2 seconds) then put the catch trial time in the response file in a column called match  
+
+         response$match<- NA  
+         response$match_type<- NA  
+            
+         for (i in 1:nrow(response)){  
+           for (j in 1:nrow(trials)){  
+           x<- trials[j,1]   
+           y<- response[i,"onset"]  
+           type<- trials[j,"type"]  
+           if (y>x && y<x+2){  
+             response$match[i]<- x  
+             response$match_type[i]<- type  
+           }   
+           }  
+         }  
+
+7. Create a table with the response type to stimuli  
+
+         response_type<- data.frame(scanid=scanid)  
+         response_type$face_aversive_tone<- sum(response$match_type=="face_aversive",na.rm=T)  
+         response_type$face_neutral<- sum(response$match_type=="face_neu",na.rm=T)  
+         response_type$face_aversive_notone<- sum(response$match_type=="face_notone",na.rm=T)  
+         response_type$aversive_tone<- sum(response$match_type=="tone",na.rm=T)  
+         response_type$cross<- sum(response$match_type=="cross",na.rm=T)  
+         response_type$catch<- sum(response$match_type=="catch",na.rm=T)  
+
+8. Check to make sure that there are the correct number of responses based on catch trials   
+
+         num_catch_missing<- 8-sum(! duplicated(response$match[response$match_type=="catch" & ! is.na(response$match_type)]))  
+         num_catch_extra_responses<- sum(duplicated(response$match[response$match_type=="catch" & ! is.na(response$match_type)]))  
+         non_catch<- nrow(response[! response$match_type=="catch" & ! is.na(response$onset),])  
+                     
+         sum_response<- as.data.frame(t(c(scanid,num_catch_missing,num_catch_extra_responses,non_catch)))  
+         colnames(sum_response)<- c("scanid","number_catch_responses_missing","number_catch_extra_responses","number_responses_to_non_catch_trials")  
+
+9. Write out data to paths given by wrapper script  
+
+         response<- response[,c("Subject","Timepoint","Event_Type","onset","match","match_type")]  
+         write.csv(response,paste(path,"/",scanid,"_run1_response_trial_data.csv",sep=""))  
+         write.csv(sum_response,paste(path,"/",scanid,"_run1_summary_response_trial_data.csv",sep=""))  
+         write.csv(response_type,paste(path,"/",scanid,"_run1_response_type_table_data.csv",sep=""))  
+
+### Aggregate subject level data  
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/behavioralCatchTrial/get_catch_trial_data.sh        
+
+1. Create a file called run1_summary_response_trial_data_"$date".csv and run2_summary_response_trial_data_"$date".csv which get the following column headers      
+
+        echo "Scanid,Number Catch Responses Missing,Number Catch Extra Responses,Number Response to Non-Catch Trials" > /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_summary_response_trial_data_"$date".csv  
+        echo "Scanid,Number Catch Responses Missing,Number Catch Extra Responses,Number Response to Non-Catch Trials" > /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_summary_response_trial_data_"$date".csv  
+        echo "Scanid,Aversive Face with Tone,Neutral Face,Aversive Face no Tone,Aversive Tone,Crosshair,Catch Trial" > /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_response_type_table_data_"$date".csv  
+        echo "Scanid,Aversive Face with Tone,Neutral Face,Aversive Face no Tone,Aversive Tone,Crosshair,Catch Trial" > /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_response_type_table_data_"$date".csv  
+          
+        done  
+
+2. For every individual's summary response files, append to the appropriate csv file  
+
+        for k in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run1_summary_response_trial_data.csv ) ;do  
+        tail -1 "$k" | cut -d "," -f 2-100 >> /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_summary_response_trial_data_"$date".csv  
+        done  
+                  
+        for j in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run2_summary_response_trial_data.csv ) ;do  
+        tail -1 "$j" | cut -d "," -f 2-100 >> /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_summary_response_trial_data_"$date".csv  
+        done  
+          
+        for l in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run1_response_type_table_data.csv ) ;do  
+        tail -1 "$l" | cut -d "," -f 2-8 >> /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run1_response_type_table_data_"$date".csv  
+        done  
+           
+        for k in $( ls -d /data/joy/BBL/studies/conte/rawData/*/*x*/associated_files/behavioralQa/catchTrials/*_run2_response_type_table_data.csv ) ;do  
+        tail -1 "$k" | cut -d "," -f 2-8 >> /data/joy/BBL/studies/conte/subjectData/behavioralCatchTrial/run2_response_type_table_data_"$date".csv  
+        done   
+ 
 
 # Differences between versions:  
 

@@ -10,6 +10,34 @@ Questions are shown to the participant with a sliding scale answer system- the p
 
 The questions are detailed below.  
 
+## Files:  
+
+In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/ratings/post`    
+ * [scanid]-Faces_ratings_wheel.log    
+     * Post run1 scan ratings logfile from scanner/xnat with subject answers to rating questions      
+ * [scanid]-fearConditioning_run1_wheel*.log  
+     * Run1 scan logfile from scanner/xnat that details the fear conditioning run1 task presentation  
+ * [scanid]-Faces_ratings_end_wheel.log    
+     * Post reversal scan ratings logfile from scanner/xnat with subject answers to rating questions      
+ * [scanid]-fearConditioning_rev_wheel*.log  
+     * Reversal scan logfile from scanner/xnat that details the fear conditioning reversal task presentation  
+ * [scanid]_Pairing.txt  
+     * The pairing of the conditioning order (see fear conditioning wiki for more information)  
+ * [scanid]_run1_array.txt  
+     * The array file detailing conditioning order (see fear conditioning wiki for more information)  
+
+ * [scanid]_run1_faces_data.csv  
+     * Subject-level output from post run1 ratings script  
+ * [scanid]_run1_ratings_data.csv  
+     * Subject-level output from post run1 ratings script  
+
+In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/ratings/pre`    
+ * [scanid]-Pre_task_faces_*_wheel.log  
+     * Pre ratings logfile from laptop/xnat with subject answers to rating questions      
+ * [scanid]_pre_ratings_data.csv  
+     * Subject-level output from pre ratings script  
+
+
 ## Pre Scan Ratings:  
 
 Question 1: "How friendly or unfriendly does this person seem?"
@@ -104,6 +132,16 @@ Question 10: "How confident are you that this face was presented with a scream m
    * The actor face image selected by the participant in Question 9 is displayed for Question 10  
    * confidence question  
    * Options from "" (far left), to "" (middle), to "" (far right)   
+
+
+## Post Scan Questionnaire:  
+
+Question 1: "How unpleasant was the "scream" sound?"  
+
+Question 2: "How loud was the "scream" sound?"  
+
+Question 3: "How sleepy were you during the scan session?"  
+
 
 # Pre Scan Ratings Processing:  
 
@@ -432,13 +470,32 @@ Question 10: "How confident are you that this face was presented with a scream m
 
 ## Version2 to Version3:  
 
+* Changed the wording for the accuracy question to "Scroll to select the face that was presented with a scream more often." The neutral tone was removed from the task and therefore no longer relevant.  
+* A confidence question was added for each face following the accuracy question, to determine the subject's confidence in their answer about which face was paired with the scream more.  
+* There were no longer 4 faces presented, in version3 it was reduced to only 2 faces presented (one aversive, one neutral) so questions about face 1023 and 1057 which were no longer in the task were removed.  
+* Conditioning order information was output to make analysis easier (a pairing file and run1 array file) however there were some bugs early on in the implementation so these should not be used as the gold standard for fear conditioning order.  
 
 
 # Version 1 Ratings:  
 
-## Pre Scan Ratings:  
+## Files:  
+
+In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/ratings/post`    
+ * [scanid]-Faces_ratings2.log    
+     * Post run1 scan ratings logfile from scanner/xnat with subject answers to rating questions      
+ * [scanid]-fearConditioningV3R1.log  
+     * Run1 scan logfile from scanner/xnat that details the fear conditioning run1 task presentation  
+ * [scanid]-Faces_ratings_end.log    
+     * Post reversal scan ratings logfile from scanner/xnat with subject answers to rating questions     
+ * [scanid]-fearConditioningV3R2.log  
+     * Maintenance scan logfile from scanner/xnat that details the fear conditioning maintenance task presentation   
+ * [scanid]-fearConditioningV3R3.reversal.log  
+     * Reversal scan logfile from scanner/xnat that details the fear conditioning reversal task presentation  
 
 Note: We do not have the original raw data logfiles for Pre ratings from version1 or version2. However, all of the aggregate processed data from the pre ratings are in the CONTE2 RedCap project.  
+
+
+## Pre Scan Ratings:  
 
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1023    
@@ -627,9 +684,28 @@ Question 20: "During Session 1 this face was presented more often with the follo
 
 # Version 2 Ratings:  
 
-## Pre Scan Ratings:  
+## Files:  
+
+In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/ratings/post`    
+ * [scanid]-Faces_ratings2_wheel.log    
+     * Post run1 scan ratings logfile from scanner/xnat with subject answers to rating questions      
+ * [scanid]-fearConditioning_run1_NEWARRAY_wheel*.log  
+     * Run1 scan logfile from scanner/xnat that details the fear conditioning run1 task presentation  
+ * [scanid]-Faces_ratings_end_wheel.log    
+     * Post reversal scan ratings logfile from scanner/xnat with subject answers to rating questions      
+ * [scanid]-fearConditioning_rev_NEWARRAY_wheel*.log  
+     * Reversal scan logfile from scanner/xnat that details the fear conditioning reversal task presentation  
+ * [scanid]_run1_array.txt  
+     * The array file detailing conditioning order (see fear conditioning wiki for more information)  
+
+ * [scanid]_run1_faces_data.csv  
+     * Subject-level output from post run1 ratings script  
+ * [scanid]_run1_ratings_data.csv  
+     * Subject-level output from post run1 ratings script  
 
 Note: We do not have the original raw data logfiles for Pre ratings from version1 or version2. However, all of the aggregate processed data from the pre ratings are in the CONTE2 RedCap project.  
+
+## Pre Scan Ratings:  
 
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1023    

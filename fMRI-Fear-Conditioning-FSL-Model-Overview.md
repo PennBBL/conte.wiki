@@ -97,7 +97,8 @@ On CFN these first-level model outputs are labeled as:
 xxxxx  
 
 Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_linear_mini_block.feat  
-For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear_mini_block.feat  
+For example: 
+`/import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear_mini_block.feat`    
 
 # Linear Model:  
 
@@ -172,7 +173,8 @@ On CFN these first-level model outputs are labeled as:
 xxxxx  
 
 Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_linear.feat   
-For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear.feat     
+For example: 
+`/import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_linear.feat`       
 
        
 # Split Half Cue and Outcome:  
@@ -250,14 +252,16 @@ On CFN these first-level model outputs are labeled as:
 xxxxx  
 
 Note: on monstrum they have the naming convention of: [scanid]_[run1 nifti name]_bbr_split_half_sec1_sec5_NEW_MODEL.feat     
-For example: /import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_split_half_sec1_sec5_NEW_MODEL.feat      
+For example: 
+`/import/monstrum/conte_815814/subjects/87601_9952/10_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/009952_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ010_bbr_split_half_sec1_sec5_NEW_MODEL.feat`        
 
 # FIR Models:  
 
 Finite-impulse-response (FIR) models were run to examine in greater detail the timing signature of the brain during the task (particularly the three ROIs of interest). Please see the [FSL Feat wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/UserGuide) for more information about FIR model setup in feat. These analyses were not run on CFN (due to time the fact that they were more exploratory and not used for more final analyses).  
 
 However, on monstrum, there were several varying FIR models run- all with phase shift of 0, and with 4, 5, or 6 timepoints. The 5 timepoint model was ultimately deemed to be the best fit for the data. On monstrum the subject-level output has the naming convention of: [scanid]_[run1 nifti name]_fir_phase0_5tpt.feat       
-For example: /import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_fir_phase0_5tpt.feat  
+For example: 
+`/import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_fir_phase0_5tpt.feat`    
 
 I won't go into too much detail here about this model but essentially it chunks the timeseries into 5 timepoints by setting the Convolution of each EV (stick file in first-level feat) to "FIR basis functions" then the phase to 0, the number to 5, and the window to 15. Check out the design.fsf in the example directory above for more detail on how the model was set up. These models were run using the pipeline described in the [FSL Analysis Pipeline wiki](https://github.com/PennBBL/conte/wiki/fMRI-Fear-Conditioning-FSL-Analysis-Pipeline) but on monstrum (script: /import/monstrum/conte_815814/scripts/functional/design3_run_feat.sh)     
 
@@ -341,7 +345,8 @@ The final amygdala bilateral ROI is saved here:
 Psychophysiological interaction (PPI) models were run to examine in greater detail the connectivity of the three regions detailed above with the rest of the brain. Please see the [FSL PPI wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/PPI) for more information about PPI model setup in feat. These analyses were not run on CFN (due to time the fact that they were more exploratory and not used for more final analyses).  
 
 However, on monstrum, there were several PPI models run- all with varying ROI parcellations of the amygdala, anterior insula, or vmPFC. On monstrum the subject-level outputs have the naming convention of: [scanid]_[run1 nifti name]_bbr_[roi]_mq.feat         
-For example: /import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_bbr_vmpfc_neurosynth_20170517_ppi_mini_block.feat    
+For example: 
+`/import/monstrum/conte_815814/subjects/100936_10307/9_bbl1_fearcondV3R1_2.5x2.5x2.5_176/nifti/010307_bbl1_fearcondV3R1_2.5x2.5x2.5_176_SEQ09_bbr_vmpfc_neurosynth_20170517_ppi_mini_block.feat`      
 
 I won't go into too much detail here about this model but essentially it takes the ROI timeseries for a subject (created by the script /import/monstrum/conte_815814/scripts/functional/PPI_model/extract_roits_mq.sh) and runs a feat (using the script /import/monstrum/conte_815814/scripts/functional/PPI_model/PPI_model_mq.sh) with the EVs as per usual (i.e. CS+u, CS+p, CS-) and interactions of the timeseries with these EV's with the parameters pictured below (in this example we are examining the interaction between CS+p and vmPFC timeseries- note EV's 1 and 4 are CS+p and vmPFC timeseries). 
 

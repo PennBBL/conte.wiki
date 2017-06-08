@@ -6,7 +6,15 @@ To detail the fMRI Fear Conditioning paradigm (version3/design3 unless otherwise
 
 During the run1 conditioning run, participants were conditioned using the paradigm described below. Fear conditioning was achieved in CONTE using a novel social aversion fMRI task where neutral male faces were paired with either no tone, creating a neutrally-conditioned stimulus (CS-), or with an aversive scream with a 50% contingency creating an aversively-conditioned stimulus (CS+) with both trials where the scream was present (CS+paired; CS+p) or not present (CS+unpaired; CS+u). The face stimulus is present on the screen for 6 total seconds. The scream that occurs during the CS+p trials is present for the last second of the trial so that the face is on for 5 seconds alone, then for 1 second concurrently with the scream. There were 24 CS- trials, 12 CS+p trials, and 12 CS+u trials in each run. Each run also includes "catch trials" or trials where the cross-hair will turn green on the screen and the participant is asked to press a scroll-wheel button. There are 8 of these trials and they are used in fMRI QA to determine alertness during the task. Each run last approximately 10 minutes. 
 
-[PUT IMAGE HERE OF TASK THAT I MADE]  
+![](https://github.com/PennBBL/conte/blob/master/study_design.jpg)  
+
+The face stimuli used for version 3 (in place of NS1 or NS2 above depending on conditioning order)
+
+Face actor 1077:  
+![](https://github.com/PennBBL/conte/blob/master/1077.jpg)  
+
+Face actor 1086:  
+![](https://github.com/PennBBL/conte/blob/master/1086.jpg)   
 
 There was then a subsequent reversal run (run2), which followed the same paradigm as run1 except the previously neutrally-conditioned stimulus (CS-) becomes paired with the scream with 50% contingency making it the run2 CS+. Inversely, the aversively-conditioned stimulus (CS+) from run1 is no longer paired with the scream, making it the run2 CS- stimulus.  
 

@@ -306,6 +306,177 @@ Then after the first cope is merged and the mask if created, change it to maskfl
                   
         echo "output at ${outdir}/n${nsubj}_${nickname}_run${run}_${c}"  
   
+# Setup file for group-level FSL Feats:  
+
+For more information on group-level feats by flame1 see the [FSL Higher Level Feat Output wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/UserGuide#Higher-Level_FEAT_Output)  
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/fearConditioningRun1/makedesign.m      
+
+**Requires:**  
+
+ * A subject clinical variable spreadsheet with the following headers (columns not labeled in sheet as it is read into matlab and matlab doesn't like headers):      
+
+  `/data/joy/BBL/studies/conte/subjectData/design3fMRISubjectClinicalDemoData_no_headers.csv`    
+
+   * 1- bblid 
+   * 2-scanid 
+   * 3-fmri_exclude (1=exclude, 0=include)   
+   * 4-diagnostic group (0=NC, 1=CR, 2=P)    
+   * 5-fmri version order (1=order1_3, 0=order0_2)   
+   * 6- scream unpleasantness rating   
+   * 7-cains total (negative symptoms)   
+   * 8-positive symptoms (sips p)   
+   * 9-anxiety rating (stai trait)   
+   * 10-post scan ratings confidence   
+   * 11-motion   
+   * 12=CAINS map score   
+   * 13=CAINS expression score   
+   * 14=age   
+   * 15=sex (1=male, 2=female)   
+   * 16=race (1=caucasian, 2=non-caucasian   
+   * 17=run1 ratings aversive - neutral   
+   * 18=run1 neutral ratings   
+   * 19=run1 - pre ratings aversive - neutral   
+   * 20=run1 - pre neutral ratings        
+
+
+**Output:**  
+
+ * Group-level/Higher-level design.mat and design.grp files. Example:    
+        /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/single_group_level_feats/single_group_linear_mini_block_n110/design.mat        
+        /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/single_group_level_feats/single_group_linear_mini_block_n110/design.grp          
+
+## Steps: 
+
+1. Create an output directory for your design files and the for the ultimate group-level feat output. Example:    
+
+`mdkir /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/single_group_level_feats/single_group_linear_mini_block_n110/`  
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/fearConditioningRun1/makedesign.m      
+
+2. Load in the clinical and demographic data     
+
+        data=load('/data/joy/BBL/studies/conte/subjectData/design3fMRISubjectClinicalDemoData.csv');  
+
+3. Create variables for the number of groups you want the analysis to include (i.e. 1=single group analysis, 3= 3 group NC, CR, SZ analysis), whether you should exclude NC's from analysis, if you wish to covary for a variable, and if you wish to demean within group  
+
+        numgp=3; %1 or 2 or 3?  
+        patient=1; %exclude NC's and count patients and cr's as one single group  
+        covariate=0; %0 if only running group, 1 if including covariate(s)  
+        demean_within=0; %do you want to demean your covariate within groups or across all groups? If you want to demean within groups then set this flage to 1;  
+
+4. Exclude data based on if group is missing, if motion is > .3 (meanrelrms), and if fMRI exclude =1    
+
+        %exclude data based on missing values (set to group missing right now)  
+        excludeind=find(isnan(data(:,4)));  
+        data(excludeind,:)='';   
+           
+        %exclude based on high motion (>.3)  
+        motionind=find(data(:,11)>.3);  
+        data(motionind,:)='';   
+           
+        %exclude based on fmri_exclude column  
+        exclude=find(data(:,3)==1);  
+        data=data(setdiff(1:size(data,1),exclude),:);  
+
+5. Set the indices for group inclusion/exclusion and if you set to exclude NC's from analysis do so  
+
+        %dx EVs  
+        group=data(:,4); %NC=0, CR=1, P=2  
+        ncind=find(group==0);  
+        crind=find(group==1);  
+        szind=find(group==2);  
+        ncinclude=zeros(length(group),1);   
+        ncinclude(ncind)=1;  
+        crinclude=zeros(length(group),1);   
+        crinclude(crind)=1;  
+        szinclude=zeros(length(group),1);   
+        szinclude(szind)=1;    
+          
+        if patient==1;  
+        data(ncind,:)='';  
+        end;  
+
+6. If you had elected to have a covariate then create a variable for the covariate  
+
+        covariate1=data(:,7); %cains total  
+
+7. Create a design variable (for design.mat) depending on the parameters you set at the beginning of the script  
+
+        if numgp==3 & covariate==0 & demean_within==0;  
+        design=[ncinclude crinclude szinclude];% run most basic group only no covariates model  
+        end;  
+          
+        if numgp==1 & covariate==0 & demean_within==0;  
+        design=ones(length(data),1);  
+        end;  
+              
+        if covariate==1 & numgp==3 & demean_within==0;  
+        design=[ncinclude crinclude szinclude covariate1 ];%add covariates in  
+        end;  
+           
+        if covariate==1 & numgp==1 & demean_within==0;  
+        design=[ones(length(data),1) covariate1 ];  
+        end;  
+
+8. Alternatively, if you want to have your design demean within group  
+
+        if covariate==1 & numgp==3 & demean_within==1;  
+        design=[ncinclude crinclude szinclude covariate1 covariate1 covariate1];  
+        design(ncinclude==0,4)=NaN;    
+        design(crinclude==0,5)=NaN;  
+        design(szinclude==0,6)=NaN;    
+        end;    
+
+9. Create a variable which gets the final design  
+
+        designincl=design(:,:);  
+
+10. Demean the covariates (not group EV's)  
+
+        szdes=size(designincl);  
+        designincl2=designincl;  
+           
+        if covariate==1;  
+        for i=1+numgp:szdes(2);  
+        designincl2(:,i)=designincl(:,i)-nanmean(designincl(:,i));  
+        end;  
+        end;  
+
+11. Print to the screen the number of missing values and the design matrix name to the screen  
+
+        numnan=length(find(isnan(designincl2)));  
+        disp(['There were this many NaNs in the design matrix: ' num2str(numnan)]);  
+        designincl2(isnan(designincl2))=0;  
+        disp('Your final design matrix is called designincl2');  
+
+12. Create a variable for the design.grp file  
+
+        designgrp=ones(length(designincl2),1);  
+
+13. Print out the design.mat template  
+
+        designincl2  
+
+
+***
+
+Copy this design.mat output into the design.mat file in the place for the design matrix which is under the following output:  
+ 
+        /NumWaves	1    
+        /NumPoints	110    
+        /PPheights		1.000000e+00    
+             
+        /Matrix    
+
+Then print the design.grp to the screen by typing designgrp in matlab and paste this output into the design.grp file in the place for the design group matrix which is under the following output:  
+
+        /NumWaves	1  
+        /NumPoints	110   
+          
+        /Matrix  
+
+
 
 # Run group-level FSL Feats using flame1:  
 
@@ -317,6 +488,7 @@ For more information on group-level feats by flame1 see the [FSL Higher Level Fe
 
  * Merged cope output for all subject you wish to include in your group-level feat (by conte_merge_images_mask.sh)  
     * Example ``  
+ * design.mat, design.con, and design.grp files in the group-level feat output directory you wish the group-level feat output to be saved to. You must create these as per any group-level feat (see makedesign.m steps above for design.mat and design.grp, you must create design.con by hand).     
 
 **Output:**  
 
@@ -436,3 +608,4 @@ The template for randomise is:
 An example run from monstrum with the parameters detailed above:  
 
         randomise -i /import/monstrum/conte_815814/group_results/merged_images/n96_bbr_linear_mini_block_run1_cope11.nii.gz -o /import/monstrum/conte_815814/group_results/randomise/fmri_paper_2017/cope11_3roi_merge_03212017  -d /import/monstrum/conte_815814/group_results/run1/single_group_level_feats/all_subj_single_group_level_feats/single_group_all_subj_linear_mini_block_run1_n96/design.mat -t /import/monstrum/conte_815814/group_results/randomise/design_2tail.con -m /import/monstrum/conte_815814/scripts/functional/roi_merge_masks/3roi_merge_fmri_paper_03312017 -n 5000 -T  
+

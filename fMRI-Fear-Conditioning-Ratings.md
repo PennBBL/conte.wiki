@@ -40,6 +40,8 @@ In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/r
 
 ## Pre Scan Ratings:  
 
+The participant sees the following questions for many different faces, but we only care about the two faces that they will be seeing during the scan (face 1077 and face 1086)  
+
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1077  
    * valence question  
@@ -82,6 +84,8 @@ Question 8: "How strong are the emotions you feel when you see this person?"
 
 
 ## Post Scan Ratings:  
+
+The participant is only asked these questions about the two faces they saw during the scan (face 1077 and face 1086)  
 
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1077  

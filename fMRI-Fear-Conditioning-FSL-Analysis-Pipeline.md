@@ -309,7 +309,78 @@ Then after the first cope is merged and the mask if created, change it to maskfl
 
 # Run group-level FSL Feats using flame1:  
 
+For more information on group-level feats by flame1 see the [FSL Higher Level Feat Output wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/UserGuide#Higher-Level_FEAT_Output)  
 
+**Script:** /data/joy/BBL/projects/conteReproc2017/fearConditioningRun1/group_flameo_conte_nogrid.sh    
+
+**Requires:**  
+
+ * Merged cope output for all subject you wish to include in your group-level feat (by conte_merge_images_mask.sh)  
+    * Example ``  
+
+**Output:**  
+
+ * Group-level/Higher-level feat output for the model you run    
+    * Example `/data/joy/BBL/studies/conte/processedData/fearconditioningRun1/single_group_level_feats/single_group_linear_mini_block_n110`       
+
+## Steps: 
+
+**Script:** /data/joy/BBL/projects/conteReproc2017/fearConditioningRun1/group_flameo_conte_nogrid.sh    
+
+1. Create a variable for the number of subjects you want to include in your group-level feat, and for the output path      
+
+         nsubj=n110  #eg n61  
+                    
+         #create a variable for the path to where the output images will go and where the design files exist  
+         wd=/data/joy/BBL/studies/conte/processedData/fearconditioningRun1/single_group_level_feats/single_group_linear_mini_block_${nsubj}  
+
+2. Create a variable which gets the full list of copes you wish to include in your group-level output  
+
+         #variables for the level1 feat copes ----can be multiple copes e.g., "cope1 cope2 cope3 cope7"  
+         copes="cope1 cope2 cope3 cope4 cope5 cope6 cope7 cope8 cope9 cope10 cope11 cope12"  
+
+3. Create a variable for the suffix of the feat which you want to run flame1 (group-level feat) on   
+
+         nickname="bbr_linear_mini_block"  
+
+4. Print out the working directory and feat name and if the working directory doesn't exist then exit the script  
+
+         echo "working directory is $wd"  
+         echo ""  
+         echo "nickname is $nickname"  
+         echo ""  
+         if [ ! -d "$wd" ]; then  
+         	echo "working directory not found!! exiting!"  
+         	exit 1  
+         fi  
+                    
+         echo "*********"  
+         echo "for all analyses, lev2 cope is $lev2_cope"  
+         echo "*******"  
+
+5. For each cope in the list defined above (by variable "copes"), create variables for the merged cope, varcope, and mask files created by the conte_merge_images_mask.sh script  
+
+         for c in $copes; do  
+         	echo ""  
+         	echo "working on $c"  
+                    
+         #create variables for the merged cope, varcope, and mask files created by the conte_merge_images_mask.sh script  
+         cfile=$(ls -d /data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/${nsubj}_${nickname}_run${run}_${c}.nii.gz)  
+         vfile=$(ls -d /data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/${nsubj}_${nickname}_run${run}_var${c}.nii.gz)  
+         mask=/data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/${nickname}_${nsubj}_run${run}_final_maskoverlap.nii.gz  
+
+6. Create variable for output dir within working directory defined above and the cope number appended  
+
+         outdir=${nickname}_${nsubj}_${c}    
+            
+         #create a variable for the outpath directory  
+         outpath=$(ls -d $wd/$outdir 2> /dev/null)  
+
+7. Run flameo on the cope, varcope, mask specified with the design files in the working directory  
+
+         flameo --cope=$cfile --varcope=$vfile --mask=$mask --dm=${wd}/design.mat --tc=${wd}/design.con  --cs=${wd}/design.grp --runmode=flame1 --logdir=${wd}/${outdir} --npo  
+           
+         done  
 
 
 # Test statistical significance using Randomise:  

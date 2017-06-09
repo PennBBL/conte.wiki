@@ -43,42 +43,42 @@ In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/r
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Unfriendly" (far left), to "Neutral" (middle), to "Friendly" (far right)       
 
 Question 2: "How positive or negative is the emotional expression on this person’s face?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 3: "How positive or negative do you feel when you look at this person’s face?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 4: "How strong are the emotions you feel when you see this person?"
    * for actor face 1077  
    * arousal question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "No Emotion" (far left) to "Moderately Strong" (far right)    
 
 Question 5: "How friendly or unfriendly does this person seem?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Unfriendly" (far left), to "Neutral" (middle), to "Friendly" (far right)       
 
 Question 6: "How positive or negative is the emotional expression on this person’s face?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 7: "How positive or negative do you feel when you look at this person’s face?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 8: "How strong are the emotions you feel when you see this person?"
    * for actor face 1086  
    * arousal question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "No Emotion" (far left) to "Moderately Strong" (far right)    
 
 
 ## Post Scan Ratings:  
@@ -86,42 +86,42 @@ Question 8: "How strong are the emotions you feel when you see this person?"
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Unfriendly" (far left), to "Neutral" (middle), to "Friendly" (far right)       
 
 Question 2: "How positive or negative is the emotional expression on this person’s face?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 3: "How positive or negative do you feel when you look at this person’s face?"
    * for actor face 1077  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 4: "How strong are the emotions you feel when you see this person?"
    * for actor face 1077  
    * arousal question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "No Emotion" (far left) to "Moderately Strong" (far right)    
 
 Question 5: "How friendly or unfriendly does this person seem?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Unfriendly" (far left), to "Neutral" (middle), to "Friendly" (far right)       
 
 Question 6: "How positive or negative is the emotional expression on this person’s face?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 7: "How positive or negative do you feel when you look at this person’s face?"
    * for actor face 1086  
    * valence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Moderately Negative" (far left), to "Neutral" (middle), to "Moderately Positive" (far right)     
 
 Question 8: "How strong are the emotions you feel when you see this person?"
    * for actor face 1086  
    * arousal question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "No Emotion" (far left) to "Moderately Strong" (far right)    
 
 Question 9: "Scroll to select the face that was presented with a scream more often."  
    * for both faces

@@ -13,9 +13,9 @@ This wiki describes the REDCap database which contains clinical data, CNB, fMRI 
 7. Restingbold: 
 8. Freesurfer: 
 9. CAINS: Includes all CAINS raw item scores plus an added MAP, Expression, and Total scores. This data for subjects completing the Conte intake were typically done with the assessment. However, if there was not enough time or if the subjects came from a different protocol assessment, the CAINS was collected before the EEG procedure. 
-10. BPRSV4: Was not collected after
-11. Saps: Was not collected after
-12. SANS: Was not collected after
+10. BPRSV4: For Conte subjects, was not collected after 6/11/2016
+11. Saps: For Conte subjects, was not collected after 10/12/2016
+12. SANS: For Conte subjects, was not collected after 6/11/2016
 13. Sips V1: Sips Scores for subjects completing version 1 of Conte. The SIPS scores were separated into 3 forms since there were several subjects who completed multiple versions of Conte and potentially could have separate SIPS scores. 
 14. Sips V2: Sips Scores for subjects completing version 2 of Conte. See Sips V1 for more info. 
 15. Sips V3: Sips Scores for subjects completing version 3 of Conte. See Sips V1 for more info. 
@@ -32,4 +32,3 @@ This wiki describes the REDCap database which contains clinical data, CNB, fMRI 
 26. Resting Eeg Closed: Form with extracted data from the resting state eyes closed. This includes data from theta, delta, alpha, beta and gamma frequencies for all electrodes. 
 27. Resting Eeg Open: Form with extracted data from the resting state eyes open. This includes data from theta, delta, alpha, beta and gamma frequencies for all electrodes. 
 28. Tracker: Includes binary variables stating whether or not a procedure was done and whether or not data exists for that subject. Also includes notes and status for MRI and EEG procedures. 
-

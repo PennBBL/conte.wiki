@@ -135,16 +135,19 @@ Question 9: "Scroll to select the face that was presented with a scream more oft
 Question 10: "How confident are you that this face was presented with a scream more often."  
    * The actor face image selected by the participant in Question 9 is displayed for Question 10  
    * confidence question  
-   * Options from "" (far left), to "" (middle), to "" (far right)   
+   * Options from "Not Sure at All" (far left) to "Totally Sure" (far right)   
 
 
 ## Post Scan Questionnaire:  
 
 Question 1: "How unpleasant was the "scream" sound?"  
+   * Options from 1-10; "Not Unpleasant at All" (1) to "Extremely Unpleasant" (10)   
 
 Question 2: "How loud was the "scream" sound?"  
+   * Options from 1-10; "Almost Too Quiet to Hear" (1) to "Extremely Loud" (10)   
 
 Question 3: "How sleepy were you during the scan session?"  
+   * Options from 1-10; "Wide Awake the Whole Time" (1) to "Very Sleepy the Whole Time" (10)   
 
 
 # Pre Scan Ratings Processing:  

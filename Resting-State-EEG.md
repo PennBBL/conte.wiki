@@ -30,7 +30,7 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
  * Data was then visually inspected for excessive artifact and high frequency oscillations that are above normal wavelengths 
  * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
  * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 
-   * The history file contains the following steps: 
+   * The history file (located: /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/AVC/AVC_Conditioning_Part1.ehtp) contains the following steps: 
        * Linear Derivation: References electrodes to linked mastoids
        * Filters: Filtered out noise in the data below 0.5Hz and above 70Hz. 
        * Raw Data Inspection: Marked amplitudes above 1000µV and below -1000µV as bad; this included 200ms before the bad amplitude occurred. 
@@ -39,7 +39,7 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
 
 # Post Processing Steps
 
-Once the data was cleaned and ready to be extracted, data was the processed for Frequency Spectrum data extraction. This included: 
+Once the data was cleaned and ready to be extracted, data was the processed for Frequency Spectrum data extraction. The history file for this step is located:/Electrophysiology/CONTE_DATA/eeg_v3_6_2016/Resting_Closed/Resting_FFT.ehtp. This included: 
 
   * Segmentation: This is the first step to beginning to get the data ready for frequency spectrum data extraction. This segments the data into 2 second artifact free epochs. 
   * FFT: This step Fast Fourier Transforms the 2 second segments into the frequency spectrum. The resolution (because it is 2 seconds) is 0.5Hz; the full spectrum was used with a 10% Hanning window (no window variance correction and a symmetric window).

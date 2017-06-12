@@ -31,10 +31,10 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
  * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
  * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 
    * The history file contains the following steps: 
-       * Linear Derivation
-       * Filters
-       * Raw Data Inspection
-       * Ocular Correction
+       * Linear Derivation: References electrodes to linked mastoids
+       * Filters: Filtered out noise in the data below 0.5Hz and above 70Hz. 
+       * Raw Data Inspection: Marked amplitudes above 1000µV and below -1000µV as bad; this included 200ms before the bad amplitude occurred. 
+       * Ocular Correction: Using the VEOG channels, corrected frontal electrodes 
        * Raw Data Inspection 2
 
 # Post Processing Steps

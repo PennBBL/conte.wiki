@@ -1128,6 +1128,8 @@ Question 20: "During Session 1 this face was presented more often with the follo
 
 ## Post Scan Questionnaire:  
 
+Note: The coding for the post scan questionnaire for subjects prior to version 3 in RedCap where it was collected was changed so that some of the scores go up to 12. Because of this, the post scan questionnaire questions below from version2 should probably not be used because we are unable to confirm the correct coding of the answers.  
+
 “There were two sounds in the experiment, one sounded like a simple tone, the other one sounded like a scream.  
 
 For the “tone” sound:  

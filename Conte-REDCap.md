@@ -4,11 +4,11 @@ This wiki describes the REDCap database which contains clinical data, CNB, fMRI 
 
 # Description of forms
 
-1. Enrollment: includes date of enrollment and end of study, study status, what diagnosis they were enrolled as, enrollment age
-2. Demographics: race, ethnicity, DOB, education, paternal and maternal education, sex, handedness
-3. Diagnosis: contains diagnosis closest to the procedures within 6 months, and therefore will not always be Conte. Protocol along with all axis 1-3 diagnoses are included in this form. 
-4. Medications: Pulled by Lan Gao on 3/22/17 so that for each BBLID, medications were pulled closest within 6 months to date of diagnosis
-5. Pupillometry: Blank form 
+1. **Enrollment:** includes date of enrollment and end of study, study status, what diagnosis they were enrolled as, enrollment age
+2. **Demographics:** race, ethnicity, DOB, education, paternal and maternal education, sex, handedness
+3. **Diagnosis:** contains diagnosis closest to the procedures within 6 months, and therefore will not always be Conte. Protocol along with all axis 1-3 diagnoses are included in this form. 
+4. **Medications:** Pulled by Lan Gao on 3/22/17 so that for each BBLID, medications were pulled closest within 6 months to date of diagnosis
+5. **Pupillometry:** Blank form 
 6. Epi10 Qa: This is the fMRI fear conditioning task Epi10 QA data that is pulled from the conte project in Xnat. It was pulled by MQ on 6/12/17.   
 7. Restingbold: This is the MRI resting BOLD Epi10 QA data that is pulled from the conte project in Xnat. It was pulled by MQ on 6/12/17. Note there was not resting BOLD for earlier versions of CONTE.     
 8. Freesurfer: This is the data from monstrum (/import/monstrum/conte_815814/group_results/freesurfer/stats) it includes mostly version3 data, however if FreeSurfer wasn't run on a version3 subject, then the FreeSurfer data for version2. There is a variable which denotes which scanid the FreeSurfer data came from.    

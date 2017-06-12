@@ -31,4 +31,20 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
  * If abnormal frequencies were noticed, data was filtered at 60Hz for the electrodes that were affected
  * Once visual inspection occurred, a history file was applied to the data. A history file contains sets of processing steps that occur and can be applied for each subject. 
    * The history file contains the following steps: 
-     * 
+       * Linear Derivation
+       * Filters
+       * Raw Data Inspection
+       * Ocular Correction
+       * Raw Data Inspection 2
+
+# Post Processing Steps
+
+Once the data was cleaned and ready to be extracted, data was the processed for Frequency Spectrum data extraction. This included: 
+
+  * Segmentation 
+  * FFT 
+  * Average
+
+# Data Extraction 
+
+Data extraction occurred for theta (0-3.5Hz), delta (4-7.5Hz), alpha (8-12.5Hz), beta (13-30Hz), and gamma (30-50Hz). Data was extracted for mean power for all electrodes. Extracted data can be found in the Conte REDCap under Resting Eeg Closed and Resting Eeg Open.  

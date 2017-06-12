@@ -17,10 +17,18 @@ The ratings wiki will give you more information on the design and processing of 
 
 ***
   
-If you're interested in learning more about Resting State EEG processing, [click here](https://github.com/PennBBL/conte/wiki/Resting-State-EEG)
+If you're interested in learning more about Resting State EEG processing, [click here](https://github.com/PennBBL/conte/wiki/Resting-State-EEG) for more information on preprocessing, post processing, and data extraction for the resting state EEG only. 
 
-These wikis were written by MQ (and EEG by PR) in 2017 to record information about CONTE before leaving the BBL. This is why the wikis only really focus on run1 fear conditioning, freesurfer, EEG, and behavioral ratings design, processing, and analysis. CONTE also has a reversal fear conditioning paradigm, resting BOLD imaging, and pupilometry as well as clinical and CNB data. However, that information is not detailed in these wikis as MQ did not process or analyze that data.  
+EEG data was also collected for two tasks. For information on the two tasks, [click here]. However this wiki only includes information about the task set up and does not include information on processing and analysis as this was done by Anna Watters. For more information, see her. 
 
-All CONTE aggregated data is stored in the CONTE2 project on RedCap. The raw data files, processed data, and scripts are on both monstrum (/import/monstrum/conte_815814) and on CFN (/data/joy/BBL/studies/conte and /data/joy/BBL/projects/conteReproc2017). If you are new to CONTE and looking for more organized and finalized scripts and data you should work off of CFN rather than monstrum. This is why these wikis, although they mention some monstrum paths, focus on CFN paths and processing. Monstrum contains all that is on CFN (except for XCP Engine processing) but it is quite messy and also contains a lot of other intermediary analyses, data, and processing that may make sorting through or continuing the project more confusing. However, if you're looking for a script or analysis that used to be run to revive it, it will live on monstrum and not on CFN.     
+***
 
-Dan Wolf and Kosha Ruparel would be the best individuals to provide information on fMRI CONTE that is missing and must be known, Karthik also handled the pupilometry analyses and so he would be a useful resource for that. Sean Gallagher and Monica Calkins handle the clinical side, and Bruce Turetsky oversees EEG (since Petra Rupert is also leaving the BBL this June 2017).   
+For information on clinical scores that were collected and where they are stored, [click here] to learn more about the REDCap project and variables that are included. 
+
+***
+
+These wikis were written by MQ (fMRI) and PR (EEG and Clinical/REDCap) in 2017 to record information about CONTE before leaving the BBL. This is why the wikis only really focus on run1 fear conditioning, freesurfer, EEG, and behavioral ratings design, processing, and analysis. CONTE also has a reversal fear conditioning paradigm, resting BOLD imaging, and pupilometry. However, that information is not detailed in these wikis as MQ/PR did not process or analyze that data.  
+
+All CONTE aggregated data is stored in the CONTE2 project on RedCap. **For MRI:** the raw data files, processed data, and scripts are on both monstrum (/import/monstrum/conte_815814) and on CFN (/data/joy/BBL/studies/conte and /data/joy/BBL/projects/conteReproc2017). If you are new to CONTE and looking for more organized and finalized scripts and data you should work off of CFN rather than monstrum. This is why these wikis, although they mention some monstrum paths, focus on CFN paths and processing. Monstrum contains all that is on CFN (except for XCP Engine processing) but it is quite messy and also contains a lot of other intermediary analyses, data, and processing that may make sorting through or continuing the project more confusing. However, if you're looking for a script or analysis that used to be run to revive it, it will live on monstrum and not on CFN. For EEG: raw data files and processed data can be found on Odin (Electrophysiology/CONTE_DATA/eeg_v3_6_2016/) and include resting state as well as task data and eye tracking data.     
+
+Dan Wolf and Kosha Ruparel would be the best individuals to provide information on fMRI CONTE that is missing and must be known, Karthik also handled the pupilometry analyses and so he would be a useful resource for that. Sean Gallagher and Monica Calkins handle the clinical side, and Bruce Turetsky oversees EEG.

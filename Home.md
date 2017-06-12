@@ -19,11 +19,11 @@ The ratings wiki will give you more information on the design and processing of 
   
 If you're interested in learning more about Resting State EEG processing, [click here](https://github.com/PennBBL/conte/wiki/Resting-State-EEG) for more information on preprocessing, post processing, and data extraction for the resting state EEG only. 
 
-EEG data was also collected for two tasks. For information on the two tasks, [click here]. However this wiki only includes information about the task set up and does not include information on processing and analysis as this was done by Anna Watters. For more information, see her. 
+EEG data was also collected for two tasks. For information on the two tasks, [click here](https://github.com/PennBBL/conte/wiki/Conte-EEG-Task-Description). However this wiki only includes information about the task set up and does not include information on processing and analysis as this was done by Anna Watters. For more information, see her. 
 
 ***
 
-For information on clinical scores that were collected and where they are stored, [click here] to learn more about the REDCap project and variables that are included. 
+For information on clinical scores that were collected and where they are stored, [click here](https://github.com/PennBBL/conte/wiki/Conte-REDCap) to learn more about the REDCap project and variables that are included. 
 
 ***
 

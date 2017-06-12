@@ -17,7 +17,7 @@ The ratings wiki will give you more information on the design and processing of 
 
 ***
   
-If you're interested in learning more about Resting State EEG processing, [click here] (https://github.com/PennBBL/conte/wiki/Resting-State-EEG)
+If you're interested in learning more about Resting State EEG processing, [click here](https://github.com/PennBBL/conte/wiki/Resting-State-EEG)
 
 These wikis were written by MQ (and EEG by PR) in 2017 to record information about CONTE before leaving the BBL. This is why the wikis only really focus on run1 fear conditioning, freesurfer, EEG, and behavioral ratings design, processing, and analysis. CONTE also has a reversal fear conditioning paradigm, resting BOLD imaging, and pupilometry as well as clinical and CNB data. However, that information is not detailed in these wikis as MQ did not process or analyze that data.  
 

@@ -34,16 +34,16 @@ All data was processed and extracted using Brain Vision Analyzer. Brain Vision A
        * Linear Derivation: References electrodes to linked mastoids
        * Filters: Filtered out noise in the data below 0.5Hz and above 70Hz. 
        * Raw Data Inspection: Marked amplitudes above 1000µV and below -1000µV as bad; this included 200ms before the bad amplitude occurred. 
-       * Ocular Correction: Using the VEOG channels, corrected frontal electrodes 
-       * Raw Data Inspection 2
+       * Ocular Correction: Using the VEOG channels, corrected all electrodes for facial muscle movement
+       * Raw Data Inspection 2: Marks amplitudes above 75µV and -75µV as bad; bad segments include 200ms before the bad amplitude occurred.  
 
 # Post Processing Steps
 
 Once the data was cleaned and ready to be extracted, data was the processed for Frequency Spectrum data extraction. This included: 
 
-  * Segmentation 
-  * FFT 
-  * Average
+  * Segmentation: This is the first step to beginning to get the data ready for frequency spectrum data extraction. This segments the data into 2 second artifact free epochs. 
+  * FFT: This step Fast Fourier Transforms the 2 second segments into the frequency spectrum. The resolution (because it is 2 seconds) is 0.5Hz; the full spectrum was used with a 10% Hanning window (no window variance correction and a symmetric window).
+  * Average: This next step averages the FFT spectrum results across all segments to get an average frequency for each electrode for frequencies from 0.5-70Hz. 
 
 # Data Extraction 
 

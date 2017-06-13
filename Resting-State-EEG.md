@@ -22,7 +22,7 @@ Within these folders live raw files and history files. History files are the edi
 
 # Working in Brain Vision Analyzer
 
-All data was processed and extracted using Brain Vision Analyzer. Brain Vision Analyzer only works on Windows machines, so it will have to be installed via Parallels Desktop if you are using a Mac. 
+All data was processed and extracted using Brain Vision Analyzer. Brain Vision Analyzer only works on Windows machines, so it will have to be installed via Parallels Desktop if you are using a Mac. The current version of Brain Vision Analyzer used for this data analysis is 2.0. A user manual for Brain Vision Analyzer can be found on Odin in /Electrophysiology/CONTE_DATA/BrainVisionAnalyzer_UserManual.pdf
 
 # Processing steps
 

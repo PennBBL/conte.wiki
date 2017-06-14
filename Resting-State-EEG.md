@@ -1,6 +1,6 @@
 # Motivation: 
 
-To detail processing of resting state EEG data that is collected from Conte. Resting state data was only collected for Version 3 of Conte and was collected in both an eyes open and eyes closed condition. Data collection occurred in the following order: 1 minute of eyes open, 1 minute of eyes closed, 1 minute eyes open, 1 minute eyes closed. 
+To detail processing of resting state EEG data that is collected from Conte. Resting state data was only collected for Version 3 of Conte and was collected in both an eyes open and eyes closed condition. Data collection occurred in the following order: 1 minute of eyes open, 1 minute of eyes closed, 1 minute eyes open, 1 minute eyes closed. The resting state recordings occurred at the beginning of the EEG session (so before the tasks were run). During the recording, subject were asked to sit still with their eyes open, blinking normally, and then sit still with their eyes closed. 
 
 # File locations: 
 
@@ -12,13 +12,13 @@ All files are located on Odin:
 
 The files are labeled O1_bblid.bdf, O2_bblid.bdf, C1_bblid.bdf, and C2_bblid.bdf
 
-When working with a data set (either the eyes open or eyes closed), all of the raw, processed, and history files live in a workspace. The below listed are the workspaces that are processed: 
+When working with a data set (either the eyes open or eyes closed), all of the raw, processed, and history files live in a workspace. The below listed are the workspaces that are processed fully: 
 
 
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_closed/Resting_Closed.wksp2
     /Electrophysiology/CONTE_DATA/eeg_v3_6_2016/resting_open/resting_open.wksp2
 
-Within these folders live raw files and history files. History files are the edited versions, deleting these will delete the work you have done and when reloading the workspace, blank history files will be created.  
+Within the folders resting_closed and resting_open live raw files and history files. History files are the edited versions, deleting these will delete the work you have done and when reloading the workspace, blank history files will be created.  
 
 # Working in Brain Vision Analyzer
 

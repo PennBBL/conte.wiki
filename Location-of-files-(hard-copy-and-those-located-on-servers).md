@@ -23,3 +23,7 @@ The following items are in the CONTE_815814 folder:
 ### Other things
 
 1. DVDs of imaging data were handed off to Jason Blake on 6/6/2017
+2. Oracle
+  * Enrollment is up to date in Oracle for protocol #815814
+  * Procedures are entered into the procedures table for EEG or Imaging
+  * Radiology Reports have all been uploaded (for those who have readings)

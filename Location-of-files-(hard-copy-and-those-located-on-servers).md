@@ -27,3 +27,4 @@ The following items are in the CONTE_815814 folder:
   * Enrollment is up to date in Oracle for protocol #815814
   * Procedures are entered into the procedures table for EEG or Imaging
   * Radiology Reports have all been uploaded (for those who have readings)
+  * While most of this information also lives in the REDCap, you can also find EEG and MRI procedure entries in the procedures table. 

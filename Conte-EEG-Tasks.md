@@ -1,8 +1,12 @@
-Task description. Editing in progress. 
+# Motivation
+
+This wiki gives a brief description of the tasks run in Conte, how they are run, and where all the files are located. 
+
+# Task Description
 
 There are two tasks involved in the Conte EEG - Aversive conditioning and Operant conditioning. There are 2 orders (Order 1 and Order 2) in which the face associated with the sound changes. When running subjects, the order ran was alternated as subjects came in and completed the tasks. 
 
-Aversive Conditioning
+## Aversive Conditioning
 
 The aversive conditioning contains two parts: AVC and RVC where RVC is the reversal paradigm in which the face with the aversive tone and the face without the aversive tone switch half way through. This is dissimilar to the MRI paradigm where AVC and RVC are reversals of each other. 
 
@@ -11,7 +15,7 @@ Button box: Subjects were asked to press 1 if they thought there was going to be
 On the EEG recording computer, markers appear as numbers to indicate whether the stimuli is aversive, neutral, or 50/50. The responses appear below the triggers to indicate that they have pressed and made a selection. 
 
 
-Operant Conditioning 
+## Operant Conditioning 
 
 
 Processed Files
@@ -21,4 +25,4 @@ Although AVC has been looked at (by AW), RVC, OPA, and OPB have all been initial
 
 Eye tracking
 
-In addition to the EEG recordings, eye tracking data was also collected for the tasks. This data lives on the eye tracking computer downstairs and on Odin in /Electrophysiology/CONTE_DATA/eye_tracking/
+In addition to the EEG recordings, eye tracking data was also collected for the tasks. This data lives on the eye tracking computer downstairs and on Odin in /Electrophysiology/CONTE_DATA/eye_tracking/DATA/

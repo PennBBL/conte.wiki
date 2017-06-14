@@ -38,7 +38,7 @@ All CONTE aggregated data is stored in the CONTE2 project on RedCap.
 **For EEG:** raw data files and processed data can be found on Odin (Electrophysiology/CONTE_DATA/eeg_v3_6_2016/) and include resting state as well as task data and eye tracking data. Raw files will be in the folder labeled Raw_Files. These are divided by subject. In the Processed_Files folder, the files have now been divided into the individual tasks (AVC, RVC, OPA, OPB, eyes open resting, eyes closed resting). The data also lives on the EEG computer down on the ground floor of gates in the Conte folder on the desktop. Eye tracking data lives on the eye tracking computer. To grab eye tracking data, turn on the eye tracking computer. An error message will pop up on the screen, press F1. On the next screen that appears, click advanced mode then discard changes and exit. The next command screen will have two options: to start Windows or to start Eyelink. Select Windows to grad data (select Eyelink when recording data). 
      
 **For running a subject** 
-Incase data will be collected again, there is a file on the home page of the Wiki labeled RunningSubjectInstructions.docx which details all of the steps required for acquiring EEG, MRI. 
+Incase data will be collected again, there is a file on the code page of the Wiki labeled RunningSubjectInstructions.docx which details all of the steps required for acquiring EEG, MRI. 
 
 
 Dan Wolf and Kosha Ruparel would be the best individuals to provide information on fMRI CONTE that is missing and must be known, Karthik also handled the pupilometry analyses and so he would be a useful resource for that. Sean Gallagher and Monica Calkins handle the clinical side, and Bruce Turetsky oversees EEG.

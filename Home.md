@@ -27,7 +27,7 @@ For information on clinical scores that were collected and where they are stored
 
 ***
 
-Storage of forms, consents, etc. are found on Saturn, and more information about that can be found [here](https://github.com/PennBBL/conte/wiki/Storage-of-Administrative-Forms-on-Saturn) 
+Storage of forms, consents, etc. are found on Saturn, and more information about that can be found [here](https://github.com/PennBBL/conte/wiki/Storage-of-Administrative-Forms-on-Saturn). 
 
 ***
 These wikis were written by MQ (fMRI) and PR (EEG and Clinical/REDCap) in 2017 to record information about CONTE before leaving the BBL. This is why the wikis only really focus on run1 fear conditioning, freesurfer, EEG, and behavioral ratings design, processing, and analysis. CONTE also has a reversal fear conditioning paradigm, resting BOLD imaging, and pupilometry. However, that information is not detailed in these wikis as MQ/PR did not process or analyze that data.  

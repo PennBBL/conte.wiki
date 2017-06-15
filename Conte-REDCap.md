@@ -1,6 +1,6 @@
 # Motivation: 
 
-This wiki describes the REDCap database which contains clinical data, CNB, fMRI and EEG related measures, and tracking of procedures. The current database is named CONTE2 and contains 28 forms containing separate types of data. 
+This wiki describes the REDCap database which contains clinical data, CNB, fMRI and EEG related measures, and tracking of procedures. The current database is named CONTE2 and contains 29 forms containing separate types of data. 
 
 # Description of forms
 

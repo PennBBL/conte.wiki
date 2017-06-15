@@ -14,7 +14,6 @@ Button box: Subjects were asked to press 1 if they thought there was going to be
 
 On the EEG recording computer, markers appear as numbers to indicate whether the stimuli is aversive, neutral, or 50/50. The responses appear below the triggers to indicate that they have pressed and made a selection. 
 
-
 ## Operant Conditioning 
 
 

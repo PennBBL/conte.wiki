@@ -14,6 +14,7 @@ The following items are in the CONTE_815814 folder:
 6. Recruitment efforts: Recruitment Recent or SubjectRecruitment
 7. File with remaining CAPAs that need to be completed/resolved: CONTEUPDATE_6_13_17.xlsl
 8. Tracker of all data collected for procedures: Conte_tracker_061317.csv
+9. MRI_eyetracking folder has eye tracking files that PR had processed a long time ago, both for MRI and EEG. 
 
 ### Petra's old office (10025)
 

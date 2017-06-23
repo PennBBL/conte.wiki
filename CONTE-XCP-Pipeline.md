@@ -24,7 +24,7 @@ The **design file** used is here:
 
 And run using the following command:  
 
-         xcpEngine -d /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn -m c -t    
+         /home/mquarmley/xcpEngine/xcpEngine -d /data/joy/BBL/applications/xcpEngine/designs/conte_design3_n118_structural_201706051547.dsn -m c -t    
 
 All further information about the parameters used to run the Structural XCP Engine for CONTE is in the design file above. Again, please see the XCP Engine wiki for more information on interpreting the design file.   
 

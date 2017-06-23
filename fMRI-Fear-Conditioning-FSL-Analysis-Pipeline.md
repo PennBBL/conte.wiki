@@ -16,16 +16,17 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
 
 **Requires:**  
 
- * Subject list in the form of a text file (list of bblid/datexscanid)  
-   Example: bblid/datexscanid  
+ * Subject list in the form of a text file (list of bblid/datexscanid and fMRI order)  
+   Example: bblid,datexscanid,0_2  
  * Templates for the model (template design.fsf which will be populated with subject-specific information)    
-    Example: `/import/monstrum/conte_815814/scripts/functional/fsf_templates/order1_3_run1_linear_mini_block_design.fsf`  
+    Example: `/import/monstrum/conte_815814/scripts/functional/fsf_templates/order0_2_run1_linear_mini_block_design.fsf`  
  * Biascorrected brain output (either from ANTs or a different pipeline)  
-     `/data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547/$bblid/*$scanid/antsCT/BrainSegmentation0N4.nii.gz`  
+     `/data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547/$bblid/*$scanid/antsCT/*BrainSegmentation0N4.nii.gz`  
 
 **Output:**  
 
-* Subject-level feat output  
+* Subject-level feat output (mini block example)    
+        /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/[bblid]/[datexscanid]/[scanid]_bbr_linear_mini_block.feat    
 
 ## Steps: 
 
@@ -37,7 +38,8 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
        do  
           
        bblid=`echo $i | cut -d "," -f 1`  
-       scanid=`echo $i | cut -d "," -f 2`  
+       datexscanid=`echo $i | cut -d "," -f 2`  
+       scanid=`echo $datexscanid | cut -d "x" -f 2`  
        order=`echo $i | cut -d "," -f 3`  
 
 2. Create a variable for the design template and task depending on what order the subject is in  
@@ -71,7 +73,7 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
         echo $order  
                   
         #create a variable for the subject's functional nifti image, print it to the screen and if one doesn't exist print an error and move to the next subject   
-        func=$(ls /data/joy/BBL/studies/conte/rawData/$bblid/*$scanid/*${task}*/nifti/*fearcond*.nii.gz 2>/dev/null)	  
+        func=$(ls /data/joy/BBL/studies/conte/rawData/$bblid/${datexscanid}/*${task}*/nifti/*fearcond*.nii.gz 2>/dev/null)		  
         echo $func   
         if [ -z $func ]; then  
                 echo  "no functional image"  
@@ -81,14 +83,14 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
 5. Remove the nii.gz appendage from the file name and append the suffix you chose above for the output name then print that to the screen  
 
         func=$(echo $func | sed "s+.nii.gz++g")  
-        feat1=${func}_${suffix1}  
+        feat1=/data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/${datexscanid}/${scanid}_${suffix1}   
                   
         echo $feat1  
 
 6. Do the same for the subject's biascorrected structural image and then remove the .nii.gz appendage  
 
         #create a variable for the subject's biascorrected structural image, print it to the screen and if one doesn't exist print an error and move to the next subject	  
-        mprage=$(ls /data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547/$bblid/*$scanid/antsCT/BrainSegmentation0N4.nii.gz 2>/dev/null)  
+        mprage=$(ls /data/joy/BBL/studies/conte/processedData/structural/conte_design3_n118_structural_201706051547/$bblid/${datexscanid}/antsCT/*BrainSegmentation0N4.nii.gz 2>/dev/null)    
         if [ -z $mprage ]; then  
                 echo  "no bias corrected mprage"  
                 continue  
@@ -124,15 +126,14 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
 
 **Requires:**  
 
- * Subject list in the form of a text file (list of bblid/datexscanid)  
-   Example: bblid/datexscanid  
+ * Subject list in the form of a text file (list of scanids)  
  * Standardized stats output from feat for each subject in the list     
-    Example: ``  
+    Example: `/data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/[bblid]/[datexscanid]/[scanid]_bbr_linear_mini_block.feat/reg_standard/stats/cope11.nii.gz`    
 
 **Output:**  
 
  * Merged registered copes (with as many volumes as subjects in your list)  
-    ``     
+    Example: `/data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/n110_bbr_linear_mini_block_run1_cope11.nii.gz`       
 
 ## Steps: 
 
@@ -147,7 +148,7 @@ Then after the first cope is merged and the mask if created, change it to maskfl
 
 1. Create a variable for the subject list you pass it, the path to where the output images will go, and the suffix of the feat you wish to merge images from      
 
-       scanids=$(cat /data/joy/BBL/studies/conte/subjectDatadesign3InclusionsSubjectListFslFeat.txt)  
+       scanids=$(cat /data/joy/BBL/studies/conte/subjectData/design3InclusionsSubjectList.txt)  
        outdir=/data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/  
                 
        #the suffix of the feat which you want to merge images from  
@@ -201,7 +202,7 @@ Then after the first cope is merged and the mask if created, change it to maskfl
                 echo $b  
                           	
                 #create a variable which gets the fear conditioning standardized cope image for each subject  
-                image=$(ls -d /data/joy/BBL/studies/conte/processedData/$bblid/*$scanid/*V3R${run}*/nifti/*SEQ*${feat}/reg_standard/stats/${c}.nii.gz)    
+                image=$(ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/*$scand/${scanid}"_bbr_linear_mini_block.feat"/reg_standard/stats/${c}.nii.gz)    
 	                                   	
                 #if that image doesn't exist then output an error and append it to the error text file  
                 if [ -z "$image" ]; then  
@@ -221,7 +222,7 @@ Then after the first cope is merged and the mask if created, change it to maskfl
                 echo "merging varcopes also"	  
                           
                 #create a variable which gets the fear conditioning standardized varcope image for each subject  
-                varimage=$(ls -d /data/joy/BBL/studies/conte/processedData/$bblid/*$scanid/*V3R${run}*/nifti/*SEQ*${feat}/reg_standard/stats/var${c}.nii.gz)	  
+                varimage=$(ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/*$scand/${scanid}"_bbr_linear_mini_block.feat"/reg_standard/stats/var${c}.nii.gz)	  
                                   
         #if that image doesn't exist then output an error and append it to the error text file  
         if [ -z "$varimage" ]; then  
@@ -242,7 +243,7 @@ Then after the first cope is merged and the mask if created, change it to maskfl
                 echo "merging masks also"	  
                            
                 #create a variable which gets the fear conditioning standardized mask image for each subject  
-                maskimage=$(ls -d /data/joy/BBL/studies/conte/processedData/$bblid/*$scanid/*V3R${run}*/nifti/*SEQ*${feat}/reg_standard/mask.nii.gz)  
+                maskimage=$(ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/*$scand/${scanid}"_bbr_linear_mini_block.feat"/reg_standard/mask.nii.gz)  
                                    
         #if that image doesn't exist then output an error and append it to the error text file  
         if [ -z "$maskimage" ]; then  
@@ -292,7 +293,7 @@ Then after the first cope is merged and the mask if created, change it to maskfl
                                   
                 #merge the masks in the mask list for each subject and binarize the mask and get overlap  
                 fslmerge -t ${outdir}/n${nsubj}_mask $(cat masklist_tmp.txt)   
-                fslmaths ${outdir}/n${nsubj}_mask -Tmin -bin -mas /import/monstrum/Applications/fsl5/data/standard/MNI152_T1_2mm_brain_mask ${outdir}/${nickname}"_n"${nsubj}"_run"${run}"_final_maskoverlap"  
+                fslmaths ${outdir}/n${nsubj}_mask -Tmin -bin -mas /share/apps/fsl/5.0.8/data/standard/MNI152_T1_2mm_brain.nii.gz ${outdir}/${nickname}"_n"${nsubj}"_run"${run}"_final_maskoverlap"  
                 echo "********************"  
         fi  
                 
@@ -487,7 +488,7 @@ For more information on group-level feats by flame1 see the [FSL Higher Level Fe
 **Requires:**  
 
  * Merged cope output for all subject you wish to include in your group-level feat (by conte_merge_images_mask.sh)  
-    * Example ``  
+    * Example: `/data/joy/BBL/studies/conte/subjectData/fearConditioningRun1/merged_copes/n110_bbr_linear_mini_block_run1_cope11.nii.gz`  
  * design.mat, design.con, and design.grp files in the group-level feat output directory you wish the group-level feat output to be saved to. You must create these as per any group-level feat (see makedesign.m steps above for design.mat and design.grp, you must create design.con by hand).     
 
 **Output:**  
@@ -563,7 +564,7 @@ FSL Randomise was run using the output from the mini-block models detailed above
 
 1) Make a 3 ROI merged mask of the vmPFC, bilateral amygdala, and bilateral anterior insula neurosynth ROIs detailed above. This was done by running fslmaths -add and merging the three ROI masks together. This mask is saved here:   
 
-``
+`/import/monstrum/conte_815814/scripts/functional/roi_merge_masks/3roi_merge_fmri_paper_03312017.nii.gz`
 
 2) Run randomise with the following parameters: 
 

@@ -46,17 +46,13 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
 
          #if the subject is order 1_3 and you chose to run run1 then run the following feat design (the one commented in) template  
          if [ $order == "1_3" ]; then  
-         fsf1=/import/monstrum/conte_815814/scripts/functional/fsf_templates/order1_3_run1_linear_mini_block_design.fsf  
-         #fsf1=/import/monstrum/conte_815814/scripts/functional/fsf_templates/order1_3_run1_linear.fsf  
-         #fsf1=/import/monstrum/conte_815814/scripts/functional/fsf_templates/order1_3_run1_split_half_sec1_sec5.fsf  
+         /data/joy/BBL/studies/conte/fmriDesignFiles/order1_3/run1/fsf_templates/order1_3_run1_linear_mini_block_design.fsf   
          task=fearcondV3R1  
          fi  
                   
          #if the subject is order 0_2 and you chose to run run1 then run the following feat design (the one commented in) template    
          if [ $order == "0_2" ]; then  
-         fsf1=/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/fsf_templates/order0_2_run1_linear_mini_block_design.fsf  
-         #fsf1=/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/fsf_templates/order0_2_run1_linear.fsf  
-         #fsf1=/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/fsf_templates/order0_2_run1_split_half_sec1_sec5.fsf  
+         fsf1=/data/joy/BBL/studies/conte/fmriDesignFiles/order0_2/run1/fsf_templates/order0_2_run1_linear_mini_block_design.fsf    
          task=fearcondV3R1  
          fi  
                   

@@ -116,6 +116,41 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
         feat $temp1  
 
 
+# Create registered output:  
+
+**Requires:**  
+
+ * Subject list in the form of a text file (list of bblid/datexscanid)  
+   Example: bblid,datexscanid  
+ * Subject-level feat output (mini block example)    
+        /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/[bblid]/[datexscanid]/[scanid]_bbr_linear_mini_block.feat    
+
+**Output:**  
+ * Subject-level registered feat output (mini block example)    
+        /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/[bblid]/[datexscanid]/[scanid]_bbr_linear_mini_block.feat/reg_standard      
+
+
+## Steps: 
+
+1. For each subject in the list, list the path to their Feat ouput from the script above  
+
+    for i in `cat ---`; do bblid=`echo $i | cut -d "," -f 1`; datexscanid=`echo $i | cut -d "," -f 2`; ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/$datexscanid/*_bbr_linear_mini_block.feat; done  
+
+2. Open up the Feat GUI  
+
+    Feat &  
+
+3. Fill in Number of inputs with the number of subjects (i.e. n110 in this example)  
+
+4. Click the 'Select 4D data' button and then the 'Paste' button and copy and paste your feat paths from Step 1. Click 'OK'  
+
+5. Specify an output directory for the .gfeat output  
+
+6. Click the 'Stats' tab and then the button 'Model setup wizard' and process the default model (single group no contrasts)  
+
+7. Click the 'Go' button to run the registration   
+
+
 # Merge subject-level cope output:  
 
 **Script:** /data/joy/BBL/projects/conteReproc2017/fearConditioningRun1/conte_merge_images_mask.sh    

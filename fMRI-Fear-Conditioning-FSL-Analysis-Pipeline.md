@@ -134,11 +134,11 @@ Final statistical testing was done using FSL randomise (see: ["FSL Randomise Wik
 
 1. For each subject in the list, list the path to their Feat ouput from the script above  
 
-    for i in `cat ---`; do bblid=`echo $i | cut -d "," -f 1`; datexscanid=`echo $i | cut -d "," -f 2`; ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/$datexscanid/*_bbr_linear_mini_block.feat; done  
+         for i in `cat /data/joy/BBL/studies/conte/subjectData/design3InclusionsSubjectList.txt`; do bblid=`echo $i | cut -d "," -f 1`; datexscanid=`echo $i | cut -d "," -f 2`; ls -d /data/joy/BBL/studies/conte/processedData/fearconditioningRun1/subject_level_feats/$bblid/$datexscanid/*_bbr_linear_mini_block.feat; done   
 
 2. Open up the Feat GUI  
 
-    Feat &  
+         Feat &  
 
 3. Fill in Number of inputs with the number of subjects (i.e. n110 in this example)  
 

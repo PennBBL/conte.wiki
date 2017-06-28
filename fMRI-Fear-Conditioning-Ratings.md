@@ -40,7 +40,7 @@ In `/data/joy/BBL/studies/conte/rawData/[bblid]/[datexscanid]/associated_files/r
 
 ## Pre Scan Ratings:  
 
-The participant sees the following questions for many different faces, but we only care about the two faces that they will be seeing during the scan (face 1077 and face 1086)  
+The participant sees the following questions for 17 different faces, but we only care about the two faces that they will be seeing during the scan (face 1077 and face 1086)  
 
 Question 1: "How friendly or unfriendly does this person seem?"
    * for actor face 1077  
